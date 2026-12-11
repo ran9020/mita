@@ -4,6 +4,6 @@
  *  clientId = ה-OAuth Client ID מ-Google Cloud (נגמר ב-.apps.googleusercontent.com)
  */
 window.MITA_CONFIG = {
-  apiUrl: 'PASTE_APPS_SCRIPT_EXEC_URL',
-  clientId: 'PASTE_YOUR_CLIENT_ID.apps.googleusercontent.com'
+  apiUrl: 'https://script.google.com/macros/s/AKfycbwijQAmPt-Mw2CFc-fDWnzYZ7kIlQUFi1MZIfUSj-sbJRvzyaib0iiLJYjvb0bZEy0x/exec',
+  clientId: '1013622561693-utm42i5co208gr780c5vep432qqea8i4.apps.googleusercontent.com'
 };
