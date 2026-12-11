@@ -1,0 +1,17 @@
+{
+  "name": "Mitá mitá ☕️",
+  "short_name": "Mitá mitá",
+  "description": "הוצאות, קניות, משימות ופגישות לשניים",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4EAE5",
+  "theme_color": "#F4EAE5",
+  "dir": "rtl",
+  "lang": "he",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
