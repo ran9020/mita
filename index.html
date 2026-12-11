@@ -183,6 +183,41 @@
     .row .eff{display:block;font-size:12px;font-weight:600;margin-top:2px;white-space:nowrap;direction:ltr;unicode-bidi:isolate;text-align:end}
     .eff.plus{color:#2A8A70} .eff.minus{color:#C4572B}
     .evtag{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--t-soft);color:#1E5F73;margin-inline-start:4px}
+    .shop-h{display:flex;justify-content:space-between;align-items:center;margin:18px 6px 8px;font-size:13.5px;font-weight:700;color:var(--ink,#3a2a2c)}
+    .shop-h small{font-weight:600;color:var(--muted);font-size:12px}
+    .staples-box{margin-top:26px;padding:6px 10px 10px;border-radius:24px;background:rgba(236,219,212,.45)}
+    .staples-head{display:flex;justify-content:space-between;align-items:center;width:100%;padding:12px 6px;font-size:16px;font-weight:700;background:none;border:0;color:inherit;font-family:inherit}
+    .staples-head .chev{font-size:14px;color:var(--muted)}
+    .trow.staple{background:#fff}
+    .trow.staple.onlist{opacity:.6}
+    .sadd{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:0;background:var(--teal,#309DBA);color:#fff;font-size:22px;font-weight:700;line-height:1;display:grid;place-items:center;cursor:pointer}
+    .pill.onl{font-size:11.5px;background:var(--mint-soft,#dff3ec);white-space:nowrap}
+    .day-head{display:flex;align-items:center;gap:10px;padding:8px 0 12px;position:sticky;top:0;background:var(--bg);z-index:2}
+    .day-head .day-t{flex:1;text-align:center;line-height:1.25}
+    .day-head .day-t .t{font-weight:800;font-size:19px}
+    .day-head .day-t .muted{font-size:13.5px}
+    .day-head .dnav{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:50%;background:var(--card);color:var(--ink,#3a2a2c);border:0}
+    html[dir=ltr] .day-head .dnav svg{transform:scaleX(-1)}
+    .day-x{position:absolute;inset-inline-end:0;top:-22px;width:30px;height:30px;border-radius:50%;font-size:13px;color:var(--muted);background:var(--card);border:0;display:grid;place-items:center}
+    .day-acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:2px 0 6px}
+    .day-acts .chip{font-size:14px;padding:9px 14px}
+    .day-empty{padding:12px 14px;border-radius:16px;background:var(--card);color:var(--muted);font-size:14px;text-align:center}
+    .agenda{display:flex;flex-direction:column;gap:8px}
+    .ag-row{display:flex;gap:10px;align-items:stretch}
+    .ag-time{flex:0 0 46px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;line-height:1.15}
+    .ag-time small{color:var(--muted);font-size:11.5px}
+    .ag-card{flex:1;display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:16px;background:var(--card);border-inline-start:4px solid var(--teal,#309DBA)}
+    .busy-row .ag-card{background:rgba(236,219,212,.55);border-inline-start-color:var(--orange,#F28E5D)}
+    .ag-emo{font-size:22px}
+    .ag-main{flex:1;min-width:0}
+    .ag-title{font-weight:700;font-size:15px}
+    .ag-sub{color:var(--muted);font-size:12.5px;margin-top:2px}
+    .cal-st{font-size:12.5px;color:var(--muted);margin:8px 4px 0;text-align:center}
+    .cal-st.bad{color:var(--burgundy,#9D2E37)}
+    .cal-st .link{font-size:12.5px}
+    .diag{margin-top:18px;padding:10px 12px;border-radius:18px;background:var(--card)}
+    .diag-ev{padding:8px 4px;border-bottom:1px solid var(--line,#eee);display:flex;flex-direction:column;gap:2px}
+    .diag-ev small{color:var(--muted);font-size:11.5px;word-break:break-all}
     .month-h{display:flex;justify-content:space-between;margin:22px 6px 8px;font-size:13px;font-weight:600;color:var(--muted)}
 
     /* ---------- tasks (stacked pastel cards) ---------- */
@@ -559,6 +594,7 @@
         </div>
         <div class="sec-title"><h2>הרשימה</h2><span id="shopCount" class="muted"></span></div>
         <div id="shopList"></div>
+        <input type="file" id="shopCsv" accept=".csv,text/csv,text/plain,.tsv,.xlsx,.xls" hidden>
       </div>
       <div id="taskPane" style="display:none">
         <div class="hscroll chips-row" id="taskFilter"></div>
@@ -812,7 +848,7 @@
       settings: JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
       loaded: false, everLoaded: false, noAccess: null,
       sheetUrl: '', appUrl: '', activeEmail: '', ownerEmail: '', autoOwner: '', isOwner: false, editors: [],
-      view: 'home', list: store.get('list') === 'tasks' ? 'tasks' : 'shop', taskFilter: store.get('tf') || 'open',
+      view: 'home', list: store.get('list') === 'tasks' ? 'tasks' : 'shop', taskFilter: store.get('tf') || 'open', staplesOpen: store.get('staples') === '1', stapleQ: '',
       month: '', expFilter: 'all', q: '', draft: null
     };
 
@@ -1268,6 +1304,20 @@
     }
 
     /* ---------- שורות משימה ---------- */
+    /** אימוג'י לפריטי קניות לפי מילות מפתח (הסדר חשוב: הספציפי קודם) */
+    var SHOP_EMOJI = [
+      [/ריבת חלב|dulce de leche/i, '🍯'], [/גלידה|בן אנד|helado/i, '🍦'], [/שוקולד|choco/i, '🍫'], [/פרנוי|פרנה|fernet/i, '🥃'],
+      [/יין|vino/i, '🍷'], [/סודה|פפסי|גז|soda/i, '🫧'], [/קפה|café/i, '☕'], [/סויה|soja/i, '🫘'], [/חלב|leche/i, '🥛'], [/יוגורט|yogur/i, '🥛'],
+      [/ביצ|huevo/i, '🥚'], [/חמאה|manteca/i, '🧈'], [/פרמזן|גבינ|queso/i, '🧀'], [/שמנת|crema/i, '🥛'], [/טופו|tofu/i, '🧊'],
+      [/סלמון|טונה|דג|salm|atún/i, '🐟'], [/עוף|שניצל|pollo/i, '🍗'], [/בשר|טחון|סטייק|אנטריקוט|צלי|המבורגר|עגל|carne/i, '🥩'],
+      [/לזניה|פסטה|pasta/i, '🍝'], [/אורז|arroz/i, '🍚'], [/קינואה|בורגול|כוסמת|קמח|harina/i, '🌾'], [/סוכר|מלח|sal|azúcar/i, '🧂'],
+      [/שמן|oliva|aceite/i, '🫒'], [/חומץ|vinagre/i, '🍶'], [/טחינה|חומוס|שעועית|garbanzo/i, '🧆'], [/קטשופ|פסאטה|עגבניות חתוכות|רוטב|חרדל|מיונז/i, '🥫'],
+      [/קורנפלקס|cereal/i, '🥣'], [/טורטי|tortilla/i, '🌮'], [/פיתות|לחם|לחמני|pan/i, '🥖'], [/פיצה|pizza/i, '🍕'],
+      [/שום|ajo/i, '🧄'], [/בצל|cebolla/i, '🧅'], [/עגבני|שרי|tomate/i, '🍅'], [/מלפפון|pepino/i, '🥒'], [/גזר|zanahoria/i, '🥕'],
+      [/ברוקולי|כרוב|brócoli/i, '🥦'], [/פטרי|hongo/i, '🍄'], [/פלפל|גמבה|morrón/i, '🫑'], [/צ׳ילי|צ'ילי|chili|aji/i, '🌶️'], [/קישוא|zucchini/i, '🥒'],
+      [/לימון|limón/i, '🍋'], [/חסה|עלים|עלי |בזיליקום|lechuga/i, '🥬'], [/פירות|תפוח|בננ|fruta/i, '🍎'],
+      [/נייר|papel/i, '🧻'], [/סבון|ניקוי|אקונומיקה|jabón/i, '🧼']
+    ];
     var TASK_EMOJI = [
       [/סופר|לקנות|חלב|לחם|ירק|פירות|ביצים/, '🛒'], [/תור|רופא|מרשם|תרופ|קופת חולים|בדיק/, '💊'], [/כלב|חתול|וטרינר/, '🐶'],
       [/חשבון|תשלום|ועד|ביטוח|ארנונה|מיסים/, '🧾'], [/ניקיון|כלים|לשטוף|סידור|אבק/, '🧽'], [/כביסה|מצעים|מגבות/, '🧺'],
@@ -1277,6 +1327,10 @@
     ];
     function emojiFor(t) {
       var title = String(t.title || '');
+      if (t.kind === 'shop' || t.kind === 'staple') {
+        for (var j = 0; j < SHOP_EMOJI.length; j++) if (SHOP_EMOJI[j][0].test(title)) return SHOP_EMOJI[j][1];
+        return '🛍️';
+      }
       for (var i = 0; i < TASK_EMOJI.length; i++) if (TASK_EMOJI[i][0].test(title)) return TASK_EMOJI[i][1];
       return t.kind === 'shop' ? '🛍️' : '📌';
     }
@@ -1357,7 +1411,7 @@
     function loadCalendarShared() {
       var me = String(state.emails[state.me] || state.activeEmail || '').toLowerCase();
       var partner = String(state.emails[other(state.me)] || '').toLowerCase();
-      if (!partner || !tokenValid()) return Promise.resolve();
+      if (!partner || !tokenValid()) { state.calDiag = { err0: !partner ? 'no-partner' : 'no-token' }; return Promise.resolve(); }
       var now = new Date();
       var from = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 60), to = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 90);
       var list = function (cal) {
@@ -1370,8 +1424,10 @@
             return res.nextPageToken && items.length < 1500 ? page(res.nextPageToken) : items;
           });
         };
-        return page('').catch(function () { return []; });
+        return page('').then(function (it) { diag[cal === 'primary' ? 'mine' : 'his'] = { n: it.length }; return it; })
+          .catch(function (e) { diag[cal === 'primary' ? 'mine' : 'his'] = { err: errMsg(e) }; return []; });
       };
+      var diag = state.calDiag = { at: Date.now(), me: me, partner: partner, loading: true };
       var has = function (ev, email) {
         if (String((ev.organizer && ev.organizer.email) || '').toLowerCase() === email) return true;
         if (String((ev.creator && ev.creator.email) || '').toLowerCase() === email) return true;
@@ -1380,6 +1436,8 @@
       var startOf = function (ev) { return ev.start ? (ev.start.date || new Date(ev.start.dateTime).toISOString()) : ''; };
       var sig = function (ev) { return String(ev.summary || '').trim().toLowerCase() + '|' + startOf(ev); };
       return Promise.all([list('primary'), list(partner)]).then(function (r) {
+        diag.loading = false;
+        state.calRaw = { mine: r[0], his: r[1] };
         var mine = r[0].filter(function (ev) { return ev.status !== 'cancelled' && ev.start; });
         var his = r[1].filter(function (ev) { return ev.status !== 'cancelled' && ev.start; });
         var mineSig = {}, hisSig = {};
@@ -1419,7 +1477,7 @@
             location: ev.location || '', createdBy: by };
         });
         renderView();
-      }).catch(function () {});
+      }).catch(function (e) { diag.loading = false; diag.fatal = errMsg(e); renderView(); });
     }
     function upcomingMeetings() {
       var today = todayISO();
@@ -1570,6 +1628,41 @@
       renderTasks();
     }
 
+    /** כותרת קטגוריה: אם כבר יש בה אימוג'י משאירים, אחרת מנחשים */
+    var SHOP_CAT_EMOJI = [[/ירק|פירות|verdu/i, '🥬'], [/מקפיא|frez|congel/i, '🧊'], [/מקרר|חלב|helader/i, '🧀'], [/בשר|carn/i, '🥩'],
+      [/מזווה|almac|despensa/i, '🥫'], [/מאפ|לחם|panad/i, '🥖'], [/ניקיון|בית|limp/i, '🧽'], [/שתי|יין|bebid/i, '🍷']];
+    function shopCatLabel(c) {
+      c = String(c || '').trim();
+      if (!c) return _t('🛍️ שונות');
+      if (/^\p{Extended_Pictographic}/u.test(c)) return c;
+      for (var i = 0; i < SHOP_CAT_EMOJI.length; i++) if (SHOP_CAT_EMOJI[i][0].test(c)) return SHOP_CAT_EMOJI[i][1] + ' ' + c;
+      return '🛍️ ' + c;
+    }
+    var SHOP_CAT_ORDER = ['ירק', 'מקרר', 'מקפיא', 'בשר', 'מזווה', 'מאפ', 'שתי', 'ניקיון'];
+    function shopCatRank(c) {
+      c = String(c || '');
+      for (var i = 0; i < SHOP_CAT_ORDER.length; i++) if (c.indexOf(SHOP_CAT_ORDER[i]) >= 0) return i;
+      return c ? 50 : 99;
+    }
+    function groupShop(list) {
+      var groups = {}, keys = [];
+      list.forEach(function (t) {
+        var k = String(t.category || '').trim();
+        if (!groups[k]) { groups[k] = []; keys.push(k); }
+        groups[k].push(t);
+      });
+      keys.sort(function (a, b) { return (shopCatRank(a) - shopCatRank(b)) || a.localeCompare(b); });
+      return keys.map(function (k) { return { cat: k, items: groups[k] }; });
+    }
+    function stapleRowHtml(s, onList) {
+      var sub = [s.qty, s.where].filter(Boolean).map(esc).join('<span>·</span>');
+      return '<div class="trow staple' + (onList ? ' onlist' : '') + '" data-open-task="' + esc(s.id) + '">' +
+        '<span class="temoji">' + emojiFor(s) + '</span>' +
+        '<div class="tmain"><div class="ttitle">' + esc(s.title) + '</div>' + (sub ? '<div class="tsub">' + sub + '</div>' : '') + '</div>' +
+        (onList ? _t('<span class="pill onl">✓ ברשימה</span>')
+          : '<button type="button" class="sadd" data-staple-add="' + esc(s.id) + _t('" aria-label="להוסיף לרשימה">+</button>')) + '</div>';
+    }
+
     function renderShop() {
       var shop = sortTasks(tasksOf('shop'));
       var done = shop.filter(function (t) { return t.done; }).length;
@@ -1583,8 +1676,40 @@
         _t('<div class="chips"><button type="button" class="chip" data-import>📥 ייבוא</button>') +
         (done ? _t('<button type="button" class="chip" data-clear="shop">🧹 ניקוי ') + done + _t(' שנקנו</button>') : '') + '</div>';
       $('shopCount').textContent = total ? done + '/' + total : '';
-      $('shopList').innerHTML = shop.length ? shop.map(trowHtml).join('') :
-        _t('<div class="empty"><span class="big-emoji">🧺</span>הרשימה ריקה. מוסיפים פריט למעלה, או לוחצים ייבוא.</div>');
+      var openItems = shop.filter(function (t) { return !t.done; }), doneItems = shop.filter(function (t) { return t.done; });
+      var html = '';
+      if (!shop.length) html = _t('<div class="empty"><span class="big-emoji">🧺</span>הרשימה ריקה. מוסיפים פריט למעלה, בוחרים מהקבועים, או לוחצים ייבוא.</div>');
+      var groups = groupShop(openItems);
+      groups.forEach(function (g) {
+        if (groups.length > 1 || g.cat) html += '<div class="shop-h"><span>' + esc(shopCatLabel(g.cat)) + '</span><small>' + g.items.length + '</small></div>';
+        html += g.items.map(trowHtml).join('');
+      });
+      if (doneItems.length) html += _t('<div class="shop-h"><span>✅ נקנו</span><small>') + doneItems.length + '</small></div>' + doneItems.map(trowHtml).join('');
+
+      // הקבועים
+      var staples = tasksOf('staple').slice().sort(function (a, b) { return String(a.title).localeCompare(String(b.title)); });
+      var onList = {};
+      openItems.forEach(function (t) { onList[String(t.title).trim().toLowerCase()] = 1; });
+      var q = String(state.stapleQ || '').trim().toLowerCase();
+      html += '<div class="staples-box">' +
+        '<button type="button" class="staples-head" data-staples-toggle><span>' + _t('📦 הקבועים שלנו') + ' <small class="muted">' + staples.length + '</small></span>' +
+        '<span class="chev">' + (state.staplesOpen ? '▴' : '▾') + '</span></button>';
+      if (state.staplesOpen) {
+        html += _t('<div class="hint" style="margin:2px 4px 10px">כל מה שאנחנו קונים בדרך כלל. + מוסיף לרשימה, לחיצה על פריט לעריכה.</div>') +
+          '<div class="addrow" style="margin-bottom:6px"><input id="stapleQ" type="search" placeholder="' + esc(_t('חיפוש בקבועים…')) + '" value="' + esc(state.stapleQ || '') + '" autocomplete="off">' +
+          '<button type="button" data-staple-new aria-label="+">+</button></div>';
+        var list = q ? staples.filter(function (s) { return String(s.title).toLowerCase().indexOf(q) >= 0 || String(s.category).toLowerCase().indexOf(q) >= 0; }) : staples;
+        if (!staples.length) html += _t('<div class="empty" style="padding:14px">עוד אין קבועים. ייבוא של רשימה ממלא אותם אוטומטית, או מוסיפים ב-+</div>');
+        else if (!list.length) html += _t('<div class="empty" style="padding:14px">לא מצאתי 🤷</div>');
+        groupShop(list).forEach(function (g) {
+          html += '<div class="shop-h"><span>' + esc(shopCatLabel(g.cat)) + '</span><small>' + g.items.length + '</small></div>' +
+            g.items.map(function (s) { return stapleRowHtml(s, !!onList[String(s.title).trim().toLowerCase()]); }).join('');
+        });
+      }
+      html += '</div>';
+      $('shopList').innerHTML = html;
+      var sq = $('stapleQ');
+      if (sq && state.stapleFocus) { sq.focus(); var L = sq.value.length; try { sq.setSelectionRange(L, L); } catch (e) {} }
     }
 
     function visibleTasks() {
@@ -2256,14 +2381,15 @@
       var t = opts.id ? findTask(opts.id) : null;
       var kind = t ? t.kind : (opts.kind || 'task');
       editingTask = { id: t ? t.id : '', kind: kind, assignee: t ? (t.assignee || 'AB') : 'AB' };
-      $('taskSheetTitle').textContent = t ? (kind === 'shop' ? _t('עריכת פריט 🛒') : _t('עריכת משימה ✅')) : (kind === 'shop' ? _t('פריט לקנייה 🛒') : _t('משימה חדשה ✅'));
+      $('taskSheetTitle').textContent = kind === 'staple' ? (t ? _t('פריט קבוע 📦') : _t('פריט קבוע חדש 📦')) :
+        t ? (kind === 'shop' ? _t('עריכת פריט 🛒') : _t('עריכת משימה ✅')) : (kind === 'shop' ? _t('פריט לקנייה 🛒') : _t('משימה חדשה ✅'));
       $('tTitle').value = t ? t.title : '';
       $('tQty').value = t ? t.qty : '';
       $('tWhere').value = t ? t.where : '';
       $('tCat').value = t ? t.category : '';
       $('tNote').value = t ? t.note : '';
       $('tDue').value = t ? (t.due || '') : (opts.due || '');
-      $('tShopFields').style.display = kind === 'shop' ? '' : 'none';
+      $('tShopFields').style.display = kind === 'shop' || kind === 'staple' ? '' : 'none';
       $('tTaskFields').style.display = kind === 'task' ? '' : 'none';
       $('delTaskBtn').style.display = t ? '' : 'none';
       renderDueChips();
@@ -2300,7 +2426,7 @@
         btn.disabled = false;
         if (!res || !res.ok) throw new Error((res && res.error) || _t('שמירה נכשלה'));
         closeOv('taskOverlay');
-        toast(et.id ? _t('נשמר') : (et.kind === 'shop' ? _t('נוסף לקניות 🛒') : _t('המשימה נוספה ✅')));
+        toast(et.id ? _t('נשמר') : (et.kind === 'shop' ? _t('נוסף לקניות 🛒') : et.kind === 'staple' ? _t('נוסף לקבועים 📦') : _t('המשימה נוספה ✅')));
         load();
       }).catch(function (e) { btn.disabled = false; toast(_t('לא הצלחתי לשמור: ') + errMsg(e)); });
     }
@@ -2335,17 +2461,92 @@
       });
     }
 
-    function importShared() {
-      confirmBox(_t('לייבא לכאן את כל הפריטים שמסומנים "לקנות" ברשימה המשותפת? מה שכבר כאן לא ייכנס פעמיים, והרשימה המקורית לא משתנה.'),
-        [{ key: 'yes', label: _t('📥 ייבוא') }]).then(function (k) {
-        if (!k) return;
-        toast(_t('מייבא…'));
-        api('apiImportSharedList', []).then(function (res) {
-          if (!res || !res.ok) throw new Error((res && res.error) || _t('הייבוא נכשל'));
-          toast(res.imported ? _t('יובאו ') + res.imported + _t(' פריטים 📥') : _t('אין פריטים חדשים לייבוא'));
-          load();
-        }).catch(function (e) { toast(errMsg(e, _t('הייבוא נכשל'))); });
+    /** הוספה לרשימה מתוך הקבועים */
+    function addFromStaple(id, x, y) {
+      var s = findTask(id);
+      if (!s) return;
+      var tmp = { id: 'tmp' + Date.now(), kind: 'shop', title: s.title, qty: s.qty, where: s.where, category: s.category, note: s.note,
+        createdAt: new Date().toISOString(), addedBy: state.me };
+      state.tasks.push(tmp);
+      renderLists();
+      burst([emojiFor(s), '🛒', '✨'], x, y, 6);
+      api('apiAddTask', [{ kind: 'shop', title: s.title, qty: s.qty, where: s.where, category: s.category, note: s.note, addedBy: state.me }]).then(function (res) {
+        if (!res || !res.ok) throw new Error(_t('שמירה נכשלה'));
+        load();
+      }).catch(function (e) {
+        state.tasks = state.tasks.filter(function (t) { return t !== tmp; });
+        renderLists();
+        toast(_t('לא הצלחתי להוסיף: ') + errMsg(e));
       });
+    }
+
+    function importShared() {
+      confirmBox(_t('מאיפה לייבא? כל הפריטים נשמרים ב"קבועים", ומה שמסומן "לקנות" נכנס גם לרשימה. שום דבר לא נכנס פעמיים.'),
+        [{ key: 'csv', label: _t('📄 מקובץ CSV') }, { key: 'sheet', label: _t('🔗 מהרשימה המשותפת'), cls: 'alt' }]).then(function (k) {
+        if (k === 'csv') { var inp = $('shopCsv'); inp.value = ''; inp.click(); return; }
+        if (k !== 'sheet') return;
+        toast(_t('מייבא…'));
+        api('apiImportSharedList', []).then(importDone).catch(function (e) { toast(errMsg(e, _t('הייבוא נכשל'))); });
+      });
+    }
+    function importDone(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || _t('הייבוא נכשל'));
+      if (!res.found) toast(_t('לא מצאתי פריטים בקובץ 🤔'));
+      else toast('📥 ' + res.toList + _t(' לרשימה · ') + (res.staples + res.updated) + _t(' בקבועים'));
+      state.staplesOpen = true;
+      load();
+    }
+    /** פירוק CSV (כולל מרכאות ושורות עם פסיקים בתוך תא) */
+    function parseCsv(text) {
+      text = String(text || '').replace(/^\uFEFF/, '');
+      var delim = (text.split('\n')[0].match(/;/g) || []).length > (text.split('\n')[0].match(/,/g) || []).length ? ';' : (text.indexOf('\t') >= 0 && text.split('\n')[0].indexOf(',') < 0 ? '\t' : ',');
+      var rows = [], row = [], cell = '', q = false;
+      for (var i = 0; i < text.length; i++) {
+        var ch = text[i];
+        if (q) {
+          if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; }
+          else cell += ch;
+        } else if (ch === '"') q = true;
+        else if (ch === delim) { row.push(cell); cell = ''; }
+        else if (ch === '\n' || ch === '\r') {
+          if (ch === '\r' && text[i + 1] === '\n') i++;
+          row.push(cell); rows.push(row); row = []; cell = '';
+        } else cell += ch;
+      }
+      if (cell || row.length) { row.push(cell); rows.push(row); }
+      return rows;
+    }
+    function csvToShopRows(text) {
+      var rows = parseCsv(text).filter(function (r) { return r.some(function (c) { return String(c).trim(); }); });
+      if (!rows.length) return [];
+      var find = function (h, re) { for (var i = 0; i < h.length; i++) if (re.test(String(h[i]).trim())) return i; return -1; };
+      var h = rows[0];
+      var col = { title: find(h, /^(מוצר|פריט|שם|producto|item|nombre|art[ií]culo)/i), status: find(h, /^(סטטוס|status|estado)/i),
+        category: find(h, /^(קטגוריה|categor)/i), where: find(h, /^(איפה|חנות|donde|dónde|tienda|lugar)/i),
+        qty: find(h, /^(כמות|cantidad|qty|cant)/i), note: find(h, /^(הערות|הערה|nota|notas|note)/i) };
+      if (col.title >= 0) rows = rows.slice(1);
+      else if (h.length >= 4) col = { status: 0, category: 1, where: 2, title: 3, qty: 4, note: 5 };
+      else col = { title: 0, qty: 1, status: -1, category: -1, where: -1, note: -1 };
+      var g = function (r, i) { return i >= 0 && i < r.length ? String(r[i]).trim() : ''; };
+      return rows.map(function (r) {
+        return { title: g(r, col.title), status: g(r, col.status), category: g(r, col.category), where: g(r, col.where), qty: g(r, col.qty), note: g(r, col.note) };
+      }).filter(function (r) { return r.title; });
+    }
+    function importCsvFile(file) {
+      if (!file) return;
+      if (/\.xlsx?$/i.test(file.name)) { toast(_t('צריך CSV: בגוגל שיטס ← קובץ ← הורדה ← CSV')); return; }
+      var rd = new FileReader();
+      rd.onload = function () {
+        var rows = csvToShopRows(rd.result);
+        if (!rows.length) { toast(_t('לא מצאתי פריטים בקובץ 🤔')); return; }
+        var buy = rows.filter(function (r) { var s = r.status.toLowerCase(); return !s || s === 'לקנות' || s === 'comprar' || s === 'buy'; }).length;
+        confirmBox(_t('מצאתי ') + rows.length + _t(' פריטים, ') + buy + _t(' מהם לקנות עכשיו. לייבא?'), [{ key: 'yes', label: _t('📥 ייבוא') }]).then(function (k) {
+          if (!k) return;
+          toast(_t('מייבא…'));
+          api('apiImportShopRows', [rows]).then(importDone).catch(function (e) { toast(errMsg(e, _t('הייבוא נכשל'))); });
+        });
+      };
+      rd.readAsText(file, 'utf-8');
     }
 
     /* ================= פגישות ================= */
@@ -2439,23 +2640,88 @@
     }
 
     /* ================= יום בלוח ================= */
+    /** אירוע ביומן (פגישה משותפת או "עסוק") כשורה קומפקטית בציר הזמן של היום */
+    function agendaRowHtml(x) {
+      var time = x.startTime ? '<b class="num">' + esc(x.startTime) + '</b>' + (x.endTime ? '<small class="num">' + esc(x.endTime) + '</small>' : '') : '<b>' + esc(_t('כל היום')) + '</b>';
+      var mine = x.createdBy === state.me;
+      var sub = x.busy ? '' : (mine ? _t('קבעת') : _t('קבע ') + nameOf(x.createdBy)) + (x.location ? ' · ' + x.location : '');
+      return '<div class="ag-row' + (x.busy ? ' busy-row' : '') + '"><div class="ag-time">' + time + '</div>' +
+        '<div class="ag-card"><span class="ag-emo">' + (x.busy ? x.emoji : '📅') + '</span><div class="ag-main"><div class="ag-title">' +
+        esc(x.busy ? nameOf(other(state.me)) + ' ' + _t('עסוק') : (x.title || _t('פגישה שלנו'))) + '</div>' +
+        (sub ? '<div class="ag-sub">' + esc(sub) + '</div>' : '') + '</div>' +
+        (mine && !x.fromCal && !x.busy ? '<button type="button" class="link" data-mdel="' + esc(x.id) + _t('" aria-label="ביטול">🗑️</button>') : '') + '</div></div>';
+    }
+    function calStatusHtml() {
+      var d = state.calDiag || {};
+      var partner = nameOf(other(state.me));
+      if (d.loading) return _t('<div class="cal-st">⏳ טוען יומנים…</div>');
+      var bad = [];
+      if (d.err0 === 'no-partner') bad.push(_t('חסר האימייל של ') + partner);
+      if (d.err0 === 'no-token') bad.push(_t('צריך להתחבר מחדש כדי לקרוא את היומן'));
+      if (d.fatal) bad.push(d.fatal);
+      if (d.mine && d.mine.err) bad.push(_t('היומן שלך: ') + d.mine.err);
+      if (d.his && d.his.err) bad.push(_t('היומן של ') + partner + ': ' + d.his.err);
+      return '<div class="cal-st' + (bad.length ? ' bad' : '') + '">' + (bad.length ? '⚠️ ' + esc(bad.join(' · ')) : '') +
+        ' <button type="button" class="link" data-caldiag>' + esc(_t('🔍 לא רואה אירוע?')) + '</button></div>';
+    }
     function openDay(iso) {
-      var d = dateOf(iso);
+      state.dayIso = iso;
+      var d = dateOf(iso), today = todayISO();
       var exp = sortExpenses(state.expenses.filter(function (e) { return e.date === iso; }));
       var meets = allMeetings().filter(function (m) { return m.date === iso; });
+      var busy = (state.calBusy || []).filter(function (b) { return b.date === iso; }).map(function (b) { return Object.assign({ busy: true }, b); });
+      var agenda = meets.concat(busy).sort(function (a, b) { return String(a.startTime || '').localeCompare(String(b.startTime || '')); });
       var tasks = state.tasks.filter(function (t) { return t.kind === 'task' && t.due === iso; });
-      var busy = (state.calBusy || []).filter(function (b) { return b.date === iso; });
-      var html = _t('<div class="grab"></div><div class="sheet-head"><button type="button" data-close>סגירה</button><div class="t">יום ') + DAY_NAMES[d.getDay()] + ', ' + esc(dayLabel(iso)) + '</div><span style="min-width:56px"></span></div>';
-      if (!exp.length && !meets.length && !tasks.length && !busy.length) html += _t('<div class="empty"><span class="big-emoji">🌤️</span>יום פנוי. מה נכניס בו?</div>');
-      if (exp.length) html += _t('<div class="month-h"><span>💸 הוצאות</span></div><div class="list">') + exp.map(rowHtml).join('') + '</div>';
-      if (meets.length) html += _t('<div class="month-h"><span>📅 פגישות</span></div><div class="list">') + meets.map(meetRowHtml).join('') + '</div>';
-      if (busy.length) html += '<div class="month-h"><span>' + esc(_t('👀 מה עוד אצל') + ' ' + nameOf(other(state.me))) + '</span></div><div class="list">' + busy.map(busyRowHtml).join('') + '</div>';
-      if (tasks.length) html += _t('<div class="month-h"><span>✅ משימות עד היום הזה</span></div>') + sortTasks(tasks).map(trowHtml).join('');
-      html += '<div class="two"><button type="button" class="btn-primary" data-day-add="expense" data-iso="' + iso + _t('">💸 הוצאה</button>') +
-        '<button type="button" class="btn-primary btn-yellow" data-day-add="meet" data-iso="' + iso + _t('">📅 פגישה</button></div>') +
-        '<button type="button" class="btn-ghost" data-day-add="task" data-iso="' + iso + _t('">✅ משימה עד היום הזה</button>');
+      var rel = iso === today ? _t('היום') : iso === addDays(today, -1) ? _t('אתמול') : iso === addDays(today, 1) ? _t('מחר') : '';
+      var prevIco = '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      var nextIco = '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      var html = '<div class="grab"></div><div class="day-head">' +
+        '<button type="button" class="round dnav" data-day-go="' + addDays(iso, -1) + _t('" aria-label="יום קודם">') + prevIco + '</button>' +
+        '<div class="day-t"><div class="t">' + _t('יום ') + DAY_NAMES[d.getDay()] + '</div><div class="muted">' + esc(dayLabel(iso)) + (rel ? ' · <b>' + esc(rel) + '</b>' : '') + '</div></div>' +
+        '<button type="button" class="round dnav" data-day-go="' + addDays(iso, 1) + _t('" aria-label="יום הבא">') + nextIco + '</button>' +
+        "</div>";
+      html += '<div class="day-acts"><button type="button" class="chip" data-day-add="meet" data-iso="' + iso + _t('">📅 פגישה</button>') +
+        '<button type="button" class="chip" data-day-add="expense" data-iso="' + iso + _t('">💸 הוצאה</button>') +
+        '<button type="button" class="chip" data-day-add="task" data-iso="' + iso + _t('">✅ משימה</button></div>');
+      html += _t('<div class="shop-h"><span>🗓️ ביומן</span></div>');
+      html += agenda.length ? '<div class="agenda">' + agenda.map(agendaRowHtml).join('') + '</div>' : _t('<div class="day-empty">🌤️ אין כלום ביומן</div>');
+      html += calStatusHtml();
+      if (exp.length) html += _t('<div class="shop-h"><span>💸 הוצאות</span></div><div class="list">') + exp.map(rowHtml).join('') + '</div>';
+      if (tasks.length) html += _t('<div class="shop-h"><span>✅ משימות עד היום הזה</span></div>') + sortTasks(tasks).map(trowHtml).join('');
+      html += '<div id="calDiagBox"></div>';
       $('detailSheet').innerHTML = html;
       openOv('detailOverlay');
+    }
+    /** בדיקת יומן: מה בדיוק חזר מגוגל ליום הזה, ולמה זה הוצג או לא */
+    function calDiag() {
+      var iso = state.dayIso, raw = state.calRaw || { mine: [], his: [] }, d = state.calDiag || {};
+      var onDay = function (ev) {
+        if (!ev.start) return false;
+        var s = ev.start.date || isoOf(new Date(ev.start.dateTime));
+        return s === iso;
+      };
+      var who = function (ev) {
+        var a = (ev.attendees || []).map(function (x) { return x.email + (x.responseStatus === 'declined' ? ' ✗' : ''); });
+        return _t('מארגן: ') + ((ev.organizer && ev.organizer.email) || '?') + (a.length ? _t(' · מוזמנים: ') + a.join(', ') : _t(' · בלי מוזמנים'));
+      };
+      var shown = {};
+      (state.calMeetings || []).forEach(function (m) { shown[m.eventId] = 1; });
+      var sec = function (label, list, info) {
+        var evs = list.filter(onDay);
+        var h = '<div class="shop-h"><span>' + esc(label) + '</span><small>' + esc(info) + '</small></div>';
+        if (!evs.length) return h + _t('<div class="day-empty">אין אירועים ביום הזה</div>');
+        return h + evs.map(function (ev) {
+          var t = ev.start.dateTime ? new Date(ev.start.dateTime).toTimeString().slice(0, 5) : _t('כל היום');
+          return '<div class="diag-ev"><b>' + esc(t + ' · ' + (ev.summary || _t('(בלי שם)'))) + (shown[ev.id] ? ' ✅' : '') + '</b><small>' + esc(who(ev)) + '</small></div>';
+        }).join('');
+      };
+      var inf = function (x) { return !x ? '' : x.err ? '⚠️ ' + x.err : x.n + _t(' אירועים בטווח'); };
+      $('calDiagBox').innerHTML = '<div class="diag">' +
+        '<div class="hint">' + esc(_t('האימייל שלך: ') + (d.me || '?') + _t(' · של ') + nameOf(other(state.me)) + ': ' + (d.partner || '?')) + '</div>' +
+        sec(_t('📒 היומן שלך'), raw.mine || [], inf(d.mine)) + sec(_t('📗 היומן של ') + nameOf(other(state.me)), raw.his || [], inf(d.his)) +
+        _t('<div class="hint" style="margin-top:10px">✅ = מוצג באפליקציה כפגישה משותפת. אם אירוע שלכם לא מסומן, תצלם לי את המסך הזה.</div>') +
+        _t('<button type="button" class="chip" data-calreload style="margin-top:8px">🔄 לטעון שוב את היומנים</button></div>');
+      $('calDiagBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     /* ================= הגדרות ================= */
@@ -2872,6 +3138,7 @@
       var c;
       if ((c = t.closest('[data-close]'))) { var ov = c.closest('.overlay'); if (ov) closeOv(ov.id); return; }
       if (t.classList && t.classList.contains('overlay')) { closeOv(t.id); return; }
+      if ((c = t.closest('[data-staple-add]'))) { addFromStaple(c.getAttribute('data-staple-add'), ev.clientX, ev.clientY); return; }
       if ((c = t.closest('[data-toggle]'))) { toggleTask(c.getAttribute('data-toggle'), ev.clientX, ev.clientY); return; }
       if ((c = t.closest('[data-act]'))) { ev.stopPropagation(); handleAct(c.getAttribute('data-act'), ev); return; }
       if ((c = t.closest('[data-settle]'))) { openSettle(c.getAttribute('data-settle')); return; }
@@ -2879,6 +3146,9 @@
       if ((c = t.closest('[data-exp]'))) { closeOv('detailOverlay'); openDetail(c.getAttribute('data-exp')); return; }
       if ((c = t.closest('[data-open-task]'))) { closeOv('detailOverlay'); openTask({ id: c.getAttribute('data-open-task') }); return; }
       if ((c = t.closest('[data-day]'))) { openDay(c.getAttribute('data-day')); return; }
+      if ((c = t.closest('[data-day-go]'))) { openDay(c.getAttribute('data-day-go')); return; }
+      if (t.closest('[data-caldiag]')) { calDiag(); return; }
+      if (t.closest('[data-calreload]')) { toast(_t('טוען יומנים…')); loadCalendarShared().then(function () { openDay(state.dayIso); calDiag(); }); return; }
       if ((c = t.closest('[data-day-add]'))) {
         var k = c.getAttribute('data-day-add'), iso = c.getAttribute('data-iso');
         closeOv('detailOverlay');
@@ -2894,6 +3164,8 @@
       if ((c = t.closest('[data-tf]'))) { state.taskFilter = c.getAttribute('data-tf'); store.set('tf', state.taskFilter); renderTasks(); return; }
       if ((c = t.closest('[data-clear]'))) { clearDone(c.getAttribute('data-clear')); return; }
       if (t.closest('[data-import]')) { importShared(); return; }
+      if (t.closest('[data-staples-toggle]')) { state.staplesOpen = !state.staplesOpen; store.set('staples', state.staplesOpen ? '1' : ''); renderShop(); return; }
+      if (t.closest('[data-staple-new]')) { openTask({ kind: 'staple' }); var tq = $('stapleQ'); if (tq && tq.value) $('tTitle').value = tq.value; return; }
       if (t.closest('[data-retry]')) { load(); return; }
     });
 
@@ -2969,6 +3241,11 @@
     $('assigneeSeg').onclick = function (ev) { var b = ev.target.closest('[data-a]'); if (b) { editingTask.assignee = b.getAttribute('data-a'); renderAssignee(); } };
     $('tTitle').onkeydown = function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); saveTask(); } };
     $('shopAddBtn').onclick = function () { quickAdd('shop', 'shopNew'); };
+    $('shopCsv').onchange = function () { importCsvFile(this.files && this.files[0]); };
+    $('shopList').addEventListener('input', function (ev) {
+      if (ev.target.id !== 'stapleQ') return;
+      state.stapleQ = ev.target.value; state.stapleFocus = true; renderShop(); state.stapleFocus = false;
+    });
     $('taskAddBtn').onclick = function () { quickAdd('task', 'taskNew'); };
     $('shopNew').onkeydown = function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); quickAdd('shop', 'shopNew'); } };
     $('taskNew').onkeydown = function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); quickAdd('task', 'taskNew'); } };
