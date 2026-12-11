@@ -80,7 +80,8 @@
     .foot{margin:24px 0 6px;text-align:center;font-size:12.5px;color:var(--muted)}
     .foot a{color:var(--muted)}
     .pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--card);white-space:nowrap}
-    .hscroll{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:2px 18px 6px;scrollbar-width:none}
+    .hscroll{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:2px 18px 6px;scroll-padding-inline:18px;scrollbar-width:none}
+    .hscroll::after{content:"";flex:0 0 6px} /* רווח גם בסוף הגלילה */
     .hscroll::-webkit-scrollbar{display:none}
     .hscroll > *{scroll-snap-align:start;flex:none}
 
@@ -1698,6 +1699,8 @@
       if (res.avatars) state.avatars = res.avatars;
       if (res.preferEmoji) state.preferEmoji = res.preferEmoji;
       if (res.scriptOwner != null) state.scriptOwner = res.scriptOwner;
+      if (res.oneSignalAppId != null) state.oneSignalAppId = res.oneSignalAppId;
+      if (res.pushPrefs) state.pushPrefs = res.pushPrefs;
     }
 
     function load() {
@@ -1728,6 +1731,7 @@
         renderAll();
         if ($('settingsOverlay').classList.contains('open')) renderSettings();
         loadCalendarShared();
+        initPush(state.oneSignalAppId);
       }).catch(function (err) {
         if (seq !== loadSeq) return;
         if (state.everLoaded) { toast(_t('לא הצלחתי לרענן: ') + errMsg(err)); return; }
@@ -2489,7 +2493,7 @@
         return '<div class="nrow' + (n[key].on ? '' : ' off') + '" data-nrow="' + key + '"><div class="nh"><span class="ne">' + emoji + '</span><span class="nt"><b>' + esc(title) + '</b><small>' + esc(desc) + '</small></span>' + sw(key, n[key].on) + '</div>' +
           (opts ? '<div class="nopts">' + opts + '</div>' : '') + '</div>';
       };
-      var notif =
+      var notif = pushSection() + '<div class="flabel" style="margin-top:22px">' + _t('📧 מיילים') + '</div>' +
         nrow('weekly', '☕️', _t('סיכום שבועי'), _t('יתרה, הוצאות השבוע, משימות ופגישות קרובות'), '<select data-nset="weekly.day">' + days + '</select>' + toSeg('weekly', n.weekly.to)) +
         nrow('monthly', '📆', _t('סיכום חודשי'), _t('ב-1 לחודש: איך היה החודש + תזכורת לסגור חשבון'), toSeg('monthly', n.monthly.to)) +
         nrow('taskRemind', '⏰', _t('תזכורות למשימות'), _t('כל אחד מקבל רק את מה ששלו (ומה ששל שניכם)'),
@@ -2523,7 +2527,7 @@
         sec('split', '⚖️', 'tone-m', _t('איך מתחלקים'), _t('ברירת מחדל ויחס קבוע'), split) +
         sec('cats', '🏷️', 'tone-o', _t('קטגוריות ותקציבים'), sdraft.cats.length + _t(' קטגוריות'), catsSec) +
         sec('rec', '🔁', 'tone-t', _t('הוצאות קבועות'), state.recurring.length ? state.recurring.length + _t(' מוגדרות') : _t('נכנסות לבד כל חודש'), recSec) +
-        sec('notif', '🔔', 'tone-b', _t('התראות במייל'), state.autoOwner ? _t('פועלות') : _t('לא מופעלות עדיין'), notif) +
+        sec('notif', '🔔', 'tone-b', _t('התראות'), _t('בטלפון ובמייל'), notif) +
         sec('more', '🧰', 'tone-c', _t('עוד'), _t('גיליון ורענון'), more);
     }
 
@@ -2579,6 +2583,16 @@
           renderAll(); renderSettings();
           toast(state.identified ? _t('נשמר. זיהיתי אותך, ') + nameOf(state.me) + ' 👋' : _t('נשמר'));
         }).catch(function (e) { toast(errMsg(e, _t('לא נשמר'))); });
+      } else if (act === 'pushOn') {
+        enablePush();
+      } else if (act === 'pushOff') {
+        if (OS.sdk) OS.sdk.User.PushSubscription.optOut().then(function () { renderSettings(); toast(_t('ההתראות כובו בטלפון הזה')); });
+      } else if (act === 'pushTest') {
+        toast(_t('שולח…'));
+        api('apiTestPush', []).then(function (r) {
+          if (r && r.ok) toast(_t('נשלח! אמור להגיע תוך כמה שניות 📲'));
+          else toast(r && r.error === 'no-subscription' ? _t('הטלפון עוד לא רשום להתראות. לוחצים קודם "הפעלת התראות"') : errMsg({ message: (r && r.error) || 'השליחה נכשלה' }));
+        }).catch(function (e) { toast(errMsg(e)); });
       } else if (act === 'logout') {
         closeOv('settingsOverlay');
         logout();
@@ -2664,6 +2678,15 @@
         var cd = t.closest('[data-cdel]');
         if (cd) { readCatsFromDom(); sdraft.cats.splice(Number(cd.getAttribute('data-cdel')), 1); renderSettings(); return; }
         var rec = t.closest('[data-rec]'); if (rec) { openRec(rec.getAttribute('data-rec')); return; }
+        var pp = t.closest('[data-ppref]');
+        if (pp) {
+          var key = pp.getAttribute('data-ppref');
+          state.pushPrefs = state.pushPrefs || {};
+          state.pushPrefs[key] = !state.pushPrefs[key];
+          renderSettings();
+          api('apiSetPushPrefs', [state.pushPrefs]).catch(function (e) { toast(errMsg(e, 'לא נשמר')); });
+          return;
+        }
         var nto = t.closest('[data-nto]');
         if (nto) { sdraft.notif[nto.getAttribute('data-nto')].to = nto.getAttribute('data-v'); renderSettings(); return; }
         var nv = t.closest('[data-nval]');
@@ -2939,6 +2962,86 @@
       if (Date.now() - lastLoadAt < 30000) return;
       load();
     });
+
+    /* ================= התראות פוש (OneSignal) ================= */
+    var OS = { inited: false, ready: false, sdk: null, error: '' };
+    function initPush(appId) {
+      if (!appId || OS.inited) return;
+      OS.inited = true;
+      window.OneSignalDeferred = window.OneSignalDeferred || [];
+      var s = document.createElement('script');
+      s.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
+      s.defer = true;
+      s.onerror = function () { OS.error = 'load'; };
+      document.head.appendChild(s);
+      var dir = location.pathname.replace(/[^\/]*$/, ''); // למשל /mita/
+      window.OneSignalDeferred.push(function (OneSignal) {
+        return OneSignal.init({
+          appId: appId,
+          serviceWorkerPath: dir.replace(/^\//, '') + 'OneSignalSDKWorker.js',
+          serviceWorkerParam: { scope: dir },
+          notifyButton: { enable: false }
+        }).then(function () {
+          OS.sdk = OneSignal;
+          OS.ready = true;
+          // מקשרים את הטלפון לאימייל, כדי שהשרת ידע למי לשלוח
+          if (auth.email) return OneSignal.login(auth.email.toLowerCase());
+        }).then(function () {
+          OneSignal.User.PushSubscription.addEventListener('change', function () { if ($('settingsOverlay').classList.contains('open')) renderSettings(); });
+          if ($('settingsOverlay').classList.contains('open')) renderSettings();
+        }).catch(function (e) { OS.error = String((e && e.message) || e); });
+      });
+    }
+    function isIOS() { return /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+    function isStandalone() { return window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches); }
+    function pushState() {
+      if (!state.oneSignalAppId) return 'nocfg';
+      if (isIOS() && !isStandalone()) return 'ios-home';
+      if (!('Notification' in window) || !('serviceWorker' in navigator)) return 'unsupported';
+      if (OS.error) return 'error';
+      if (!OS.ready) return 'loading';
+      if (Notification.permission === 'denied') return 'denied';
+      return OS.sdk.User.PushSubscription.optedIn ? 'on' : 'off';
+    }
+    function enablePush() {
+      if (!OS.sdk) return;
+      // באייפון חייבים לבקש הרשאה ישר מהלחיצה
+      var ask = Notification.permission === 'default' ? OS.sdk.Notifications.requestPermission() : Promise.resolve();
+      ask.then(function () { return OS.sdk.User.PushSubscription.optIn(); }).then(function () {
+        renderSettings();
+        if (OS.sdk.User.PushSubscription.optedIn) { toast(_t('ההתראות פועלות 🔔')); burst(['🔔', '✨', '📲'], null, null, 6); }
+      }).catch(function (e) { toast(errMsg(e)); renderSettings(); });
+    }
+    var PUSH_TYPES = [
+      ['expense', '💸', 'הצד השני הוסיף הוצאה'], ['settle', '🤝', 'סגירת חוב'], ['task', '✅', 'משימה חדשה בשבילי'],
+      ['meeting', '📅', 'פגישה חדשה'], ['shop', '🛒', 'פריט חדש לקניות'], ['remind', '⏰', 'תזכורת למשימות שלי'],
+      ['budget', '🐷', 'התקציב מתקרב לגבול'], ['recurring', '🔁', 'הוצאה קבועה נכנסה']
+    ];
+    function pushSection() {
+      var st = pushState();
+      var msg = {
+        nocfg: ['tone-c', 'כדי לקבל התראות בטלפון צריך לחבר את OneSignal (ההוראות ב-README). עד אז יש מיילים 📧'],
+        'ios-home': ['tone-o', '📲 באייפון התראות עובדות רק מהאפליקציה שבמסך הבית: בספארי ← שיתוף ← Add to Home Screen, ואז פותחים מהאייקון.'],
+        unsupported: ['tone-o', 'הדפדפן הזה לא תומך בהתראות 😕'],
+        error: ['tone-o', '⚠️ החיבור להתראות לא הצליח. נסו לרענן את האפליקציה.'],
+        loading: ['tone-c', 'מתחבר להתראות…'],
+        denied: ['tone-o', '🚫 ההתראות חסומות בטלפון. הגדרות הטלפון ← התראות ← Mitá mitá ← לאפשר.'],
+        off: ['tone-y', '🔕 ההתראות כבויות בטלפון הזה'],
+        on: ['tone-m', '✅ ההתראות פועלות בטלפון הזה']
+      }[st];
+      var p = state.pushPrefs || {};
+      var html = '<div class="flabel">' + _t('📱 התראות בטלפון · כל אחד בוחר לעצמו') + '</div>' +
+        '<div class="auto ' + msg[0] + '" style="margin-top:0">' + esc(_t(msg[1])) + '</div>';
+      if (st === 'off') html += '<button type="button" class="btn-primary btn-yellow" data-sact="pushOn">' + esc(_t('🔔 הפעלת התראות בטלפון הזה')) + '</button>';
+      if (st === 'on') html += '<button type="button" class="btn-ghost" data-sact="pushTest">' + esc(_t('📲 שלחו לי התראה לדוגמה')) + '</button>';
+      if (state.oneSignalAppId && state.pushPrefs) {
+        html += '<div class="chips" style="margin-top:12px">' + PUSH_TYPES.map(function (x) {
+          return '<button type="button" class="chip' + (p[x[0]] ? ' on' : '') + '" data-ppref="' + x[0] + '">' + x[1] + ' ' + esc(_t(x[2])) + '</button>';
+        }).join('') + '</div><div class="hint">' + esc(_t('מסומן = מקבלים פוש. נשמר מיד.')) + '</div>';
+      }
+      if (st === 'on') html += '<button type="button" class="btn-ghost" data-sact="pushOff" style="margin-top:12px">' + esc(_t('כיבוי ההתראות בטלפון הזה')) + '</button>';
+      return html;
+    }
 
     /* ================= החלפת שפה ================= */
     function langSwitchHtml() {
