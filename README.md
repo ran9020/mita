@@ -56,6 +56,36 @@
 
 **אנדרואיד:** ב-Chrome ← תפריט ⋮ ← **Add to Home screen** / **Install app**.
 
+
+## התראות פוש (OneSignal), פעם אחת
+
+**1. Create the OneSignal app**
+1. Go to onesignal.com → **Sign up** (free plan).
+2. **New App/Website** → name: `Mita` → choose **Web** → Next.
+3. Integration type: **Custom Code**.
+4. Site setup:
+   - **Site Name:** `Mitá mitá`
+   - **Site URL:** `https://ran9020.github.io`
+   - **Default Icon URL:** `https://ran9020.github.io/mita/icon-192.png`
+   - Turn on **Auto Resubscribe** if you see it.
+5. If there's an **Advanced / Service Worker** section, set:
+   - Path to service worker files: `/mita/`
+   - Main + Updater service worker filename: `OneSignalSDKWorker.js`
+   - Service worker registration scope: `/mita/`
+6. **Save**. Copy the **App ID** it shows you.
+7. Go to **Settings → Keys & IDs** → **Add Key** (API key) → copy it right away (it's shown only once).
+
+**2. GitHub:** upload `OneSignalSDKWorker.js` to the repo (next to index.html).
+
+**3. Apps Script:** in Code.gs, paste the App ID and the API Key into the two lines `ONESIGNAL_APP_ID` and `ONESIGNAL_API_KEY` → Cmd+S → **Deploy → Manage deployments → ✏️ → New version → Deploy**. You only paste them once; after that the script saves them on its own.
+
+**4. On each phone (you and Martín):**
+1. The app must be on the home screen **from Safari** (Share → Add to Home Screen), not through Shortcuts.
+2. Open it from the icon → ⚙️ → **התראות** → **🔔 הפעלת התראות בטלפון הזה** → **Allow**.
+3. Pick which notifications you want (the chips), then tap **📲 שלחו לי התראה לדוגמה**.
+
+Requires iOS 16.4 or later. Reminders, budget alerts and fixed expenses are sent by the daily automation (⚙️ → התראות → הפעלת אוטומציה). The rest (new expense, task, meeting) are sent instantly.
+
 ## דברים שכדאי לדעת
 
 - **הכניסה:** רק האימיילים שמוגדרים בהגדרות של האפליקציה (⚙️ ← אנחנו) יכולים להיכנס.
