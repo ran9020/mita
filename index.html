@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-  <title>Mitá mitá ☕️</title>
-  <meta name="description" content="הוצאות, קניות, משימות ופגישות לשניים">
+  <title>Casita 🏡</title>
+  <meta name="description" content="הבית הקטן שלנו: צ׳אט, קניות, משימות, פגישות ו-Mitá mitá">
   <meta name="theme-color" content="#F4EAE5">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Mitá mitá">
+  <meta name="apple-mobile-web-app-title" content="Casita">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" id="appleIcon" href="icon-180.png">
   <link rel="icon" type="image/png" id="favIcon" href="favicon.png">
-  <script>try{var ic=localStorage.getItem('mita.icon');if(/^(sunny|burgundy|mate)$/.test(ic||'')){document.getElementById('appleIcon').href='icon-'+ic+'-180.png';document.getElementById('favIcon').href='icon-'+ic+'-192.png';}}catch(e){}</script>
+  <script>try{var ic=localStorage.getItem('mita.icon');if(/^(sunny|burgundy|mate)$/.test(ic||'')){document.getElementById('appleIcon').href='icon-'+ic+'-180.png';document.getElementById('favIcon').href='icon-'+ic+'-192.png';}else if(ic==='custom'){var du=localStorage.getItem('mita.iconData');if(du){document.getElementById('appleIcon').href=du;document.getElementById('favIcon').href=du;}}}catch(e){}</script>
   <script src="config.js"></script>
   <script src="es.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -152,6 +152,8 @@
     /* כרטיסי מידע */
     .s-month{background:linear-gradient(160deg,#6CC3DA 0%,#309DBA 100%);color:#fff}
     .s-shop{background:linear-gradient(160deg,#9EDCC8 0%,#66C4A9 100%);color:#1F4A3E}
+    .s-chat{background:linear-gradient(160deg,#F7C6B4 0%,#F28E5D 100%);color:#5A1E24}
+    .s-chat .chat-prev{max-width:92%;margin:6px auto 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(255,255,255,.45);border-radius:14px;padding:6px 10px}
     .s-budget{background:linear-gradient(160deg,#F7B48F 0%,#F28E5D 100%);color:#5A1E24}
     .shelf{position:absolute;left:0;right:0;bottom:0;height:62px;background:rgba(255,255,255,.28);z-index:1}
     .mini-caps{position:relative;z-index:3;display:flex;justify-content:center;gap:8px;margin-top:12px}
@@ -226,6 +228,87 @@
     .imp-foot{position:sticky;bottom:-26px;background:var(--bg);padding:12px 0 8px;display:flex;gap:10px;align-items:center;justify-content:space-between}
     .imp-wide{display:none}
     @media (min-width:700px){.imp-row .ir2{flex-direction:row;align-items:center}.imp-row select{width:190px;flex:0 0 190px}.dest{flex:1}}
+    .receipt-three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+    .receipt-three .receipt-btn{margin:0;font-size:13.5px;padding:13px 6px}
+    .celebrate .cg{display:flex;flex-direction:column;align-items:center;gap:4px}
+    .celebrate img.giphy{max-width:min(78vw,340px);max-height:42vh;border-radius:22px;box-shadow:0 18px 40px -16px rgba(0,0,0,.55)}
+    .celebrate .pgiphy{font-size:10px;color:#fff;background:rgba(0,0,0,.55);padding:2px 8px;border-radius:999px}
+    .celebrate.on{animation-duration:var(--cdur,2.2s)}
+    .icnew{display:flex;flex-direction:column;align-items:center;justify-content:center;width:70px;height:70px;border-radius:17px;background:var(--card);box-shadow:inset 0 0 0 2px var(--line);font-size:24px}
+    .icnew small{font-size:11px;color:var(--muted)}
+    .gprev{display:flex;justify-content:center;margin:6px 0 14px}
+    .gprev img{width:140px;height:140px;border-radius:32px;box-shadow:0 16px 30px -16px rgba(109,38,46,.6)}
+    .gemo .chip{font-size:20px;padding:6px 10px}
+    .gin{width:120px;margin:0;font-size:15px}
+    .gbgs{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
+    .gbg{width:42px;height:42px;border-radius:13px;border:0;cursor:pointer;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+    .gbg.on{outline:3px solid var(--burgundy);outline-offset:2px}
+    .mm-title{font-size:22px;font-weight:800;color:var(--maroon);margin:6px 2px 10px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+    .mm-title small{font-size:13px;font-weight:500;color:var(--muted)}
+    .chat-btn{position:relative}
+    .chat-btn i{position:absolute;top:-4px;inset-inline-end:-4px;min-width:18px;height:18px;border-radius:999px;background:var(--burgundy);color:#fff;font-style:normal;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+    .me-head{display:flex;gap:14px;align-items:center;margin:8px 2px 6px}
+    .me-head h1{margin:0;font-size:24px}
+    .me-face{width:58px;height:58px;border-radius:999px;overflow:hidden;display:grid;place-items:center;background:var(--card);font-size:28px;font-weight:800;flex:0 0 58px;box-shadow:0 0 0 3px #fff}
+    .me-face img{width:100%;height:100%;object-fit:cover}
+    /* צ'אט */
+    body.in-chat{padding-bottom:calc(190px + env(safe-area-inset-bottom))}
+    .chat-head{display:flex;gap:12px;align-items:center;margin:6px 2px 10px;position:sticky;top:64px;z-index:5;background:rgba(244,234,229,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:8px 4px;border-radius:18px}
+    .chat-head .cface{width:42px;height:42px;border-radius:999px;display:grid;place-items:center;overflow:hidden;background:var(--card);font-weight:800}
+    .chat-head .cface img{width:100%;height:100%;object-fit:cover}
+    .chat-list{display:flex;flex-direction:column;gap:6px;min-height:50vh}
+    .chat-empty{text-align:center;color:var(--muted);padding:40px 10px}
+    .chat-day{align-self:center;font-size:12px;color:var(--muted);background:rgba(255,255,255,.7);padding:3px 10px;border-radius:999px;margin:10px 0 4px}
+    .msg{display:flex;flex-direction:column;max-width:80%}
+    .msg.mine{align-self:flex-end;align-items:flex-end}
+    .msg.theirs{align-self:flex-start;align-items:flex-start}
+    .msg.pending{opacity:.6}
+    .bub{padding:8px 12px 6px;border-radius:20px;font-size:15.5px;line-height:1.4;word-break:break-word;cursor:pointer;position:relative}
+    .mine .bub{background:var(--burgundy);color:#fff;border-end-end-radius:6px}
+    .theirs .bub{background:#fff;color:var(--ink);border-end-start-radius:6px;box-shadow:inset 0 0 0 1px var(--line)}
+    .bub a{color:inherit;text-decoration:underline}
+    .bub.has-gif{padding:4px 4px 6px;background:transparent!important;box-shadow:none!important}
+    .bub.has-gif .mt{padding:4px 8px 0;color:var(--ink)}
+    .bub.big-emo{background:transparent!important;box-shadow:none!important;font-size:42px;padding:0 4px}
+    .bub.big-emo .mtime{color:var(--muted)!important}
+    .cgif{display:block;max-width:min(240px,62vw);border-radius:16px}
+    .mtime{display:block;font-size:10.5px;opacity:.7;margin-top:2px;text-align:end}
+    .has-gif .mtime{color:var(--muted);padding:0 6px}
+    .chat-q{font-size:12.5px;opacity:.85;border-inline-start:3px solid currentColor;padding:2px 8px;margin-bottom:4px;border-radius:4px;background:rgba(0,0,0,.08)}
+    .reacts{margin-top:-6px;background:#fff;border-radius:999px;padding:1px 6px;font-size:14px;box-shadow:0 2px 8px -3px rgba(0,0,0,.3);z-index:1}
+    .chat-bar{position:fixed;inset-inline:0;bottom:calc(84px + env(safe-area-inset-bottom));z-index:25;padding:6px 16px;display:none}
+    body.in-chat .chat-bar{display:block}
+    .chat-bar > div{max-width:560px;margin:0 auto}
+    .chat-row{display:flex;gap:8px;align-items:flex-end;background:#fff;border-radius:24px;padding:6px;box-shadow:inset 0 0 0 1px var(--line),0 10px 24px -14px rgba(109,38,46,.5)}
+    .chat-row textarea{flex:1;border:0;resize:none;font:inherit;font-size:16px;padding:8px 6px;background:transparent;color:var(--ink);outline:none;max-height:120px}
+    .chat-gif{border:0;border-radius:14px;background:var(--y-soft,#FDEFC0);font-weight:800;font-size:12px;padding:10px 9px;color:var(--maroon);cursor:pointer}
+    .chat-send{border:0;width:42px;height:42px;border-radius:999px;background:var(--burgundy);color:#fff;font-size:17px;cursor:pointer;flex:0 0 42px}
+    html[dir=rtl] .chat-send{transform:scaleX(-1)}
+    .chat-reply{display:flex;justify-content:space-between;gap:8px;background:#fff;border-radius:14px;padding:6px 12px;margin-bottom:6px;font-size:13px;box-shadow:inset 0 0 0 1px var(--line)}
+    .chat-reply button{border:0;background:none;color:var(--muted)}
+    .react-bar{display:flex;justify-content:center;gap:6px;margin:14px 0 6px}
+    .react-bar button{font-size:28px;border:0;background:#fff;border-radius:16px;width:50px;height:50px;cursor:pointer}
+    .react-bar button.on{background:var(--y-soft,#FDEFC0);box-shadow:inset 0 0 0 2px var(--yellow)}
+    .giphy-note{font-size:10px;color:var(--muted);text-align:center;margin:10px 0 0;opacity:.7}
+    /* בחירת GIF */
+    .gif-chips{margin:10px 0}
+    .gif-chips .chip{padding:6px 11px;font-size:13px}
+    .gif-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+    .gcell{border:0;padding:0;border-radius:12px;overflow:hidden;aspect-ratio:1;background:var(--card);cursor:pointer;position:relative}
+    .gcell img{width:100%;height:100%;object-fit:cover;display:block}
+    .gcell.on{outline:3px solid var(--yellow);outline-offset:-3px}
+    .gcell i{position:absolute;top:4px;inset-inline-end:6px;font-style:normal}
+    .gif-prefs{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+    .gp-row{background:var(--soft,#F7EFEB);border-radius:16px;padding:10px 12px}
+    .gp-top{display:flex;justify-content:space-between;align-items:center}
+    .gp-mid{display:flex;gap:8px;margin-top:8px;align-items:center}
+    .gp-mid .inp{margin:0;flex:1;padding:8px 10px;font-size:14px}
+    .gp-pins{display:flex;gap:6px;margin-top:8px;overflow-x:auto}
+    .gp-pins img{height:48px;border-radius:8px}
+    .sw.small{width:44px;height:26px}
+    .sw.small span::after{width:20px;height:20px}
+    .sw.small input:checked + span::after{transform:translateX(-18px)}
+    html[dir=ltr] .sw.small input:checked + span::after{transform:translateX(18px)}
     img.anim{display:inline-block;vertical-align:-0.18em;object-fit:contain}
     #homeHello img.anim{width:1.05em;height:1.05em}
     .word{display:inline-flex;gap:4px;align-items:center;margin-top:6px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.7);border:0;font:inherit;font-size:13px;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;text-align:start}
@@ -599,6 +682,9 @@
       #heroCards.hscroll{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
       #heroCards .scene{width:auto!important;min-width:0}
       .imp-wide{display:table-cell!important}
+      .chat-bar{bottom:20px;inset-inline-start:230px}
+      body.in-chat{padding-bottom:120px}
+      .chat-head{top:58px}
     }
     @media (min-width: 1300px) {
       header .wrap,main.wrap{max-width:1000px}
@@ -613,8 +699,8 @@
     <span class="e cloud" style="top:22%;left:10%;font-size:28px;animation-delay:-6s">☁️</span>
     <span class="e twinkle" style="top:16%;left:30%;font-size:22px">✨</span>
     <div class="cup">☕️</div>
-    <h1>Mitá mitá</h1>
-    <p>הוצאות, קניות, משימות ופגישות. לשניכם, במקום אחד 💛</p>
+    <h1>Casita</h1>
+    <p>הבית הקטן שלנו: צ׳אט, קניות, משימות, פגישות, ו-Mitá mitá לכסף המשותף 💛</p>
     <button type="button" class="gbtn" id="loginBtn"><b>G</b> התחברות עם גוגל</button>
     <div class="lmsg" id="loginMsg"></div>
     <div class="hill h1" style="width:140%;left:-50%"></div><div class="hill h2" style="width:120%;right:-45%"></div>
@@ -625,12 +711,13 @@
   </div>
   <header>
     <div class="wrap head">
-      <div class="brand">Mitá mitá <span>☕️</span></div>
+      <div class="brand">Casita <span>🏡</span></div>
       <div class="head-left">
         <div class="who" id="who">
           <button type="button" data-p="A" class="on">רן</button>
           <button type="button" data-p="B">מרטין</button>
         </div>
+        <button class="icon-btn chat-btn" id="chatBtn" type="button" aria-label="צ׳אט" data-nav="chat">💬<i id="chatBadge"></i></button>
         <button class="icon-btn" id="menuBtn" type="button" aria-label="הגדרות">⚙️</button>
       </div>
     </div>
@@ -649,23 +736,23 @@
       </div>
       <div class="week" id="weekStrip"></div>
       <div id="homeBanner"></div>
-      <div class="sec-title"><h2>היום שלנו <span class="em">☀️</span></h2><button type="button" class="link" data-nav="summary">סיכום</button></div>
+      <div class="sec-title"><h2>היום שלנו <span class="em">☀️</span></h2><button type="button" class="link" data-nav="me">🙋 המרחב שלי</button></div>
       <div class="hscroll" id="heroCards"></div>
       <div class="sec-title"><h2>מהר <span class="em">⚡</span></h2></div>
       <div class="hscroll" id="quickCards"></div>
-      <div class="sec-title"><h2>מה על הפרק <span class="em">✨</span></h2><button type="button" class="link" data-nav="lists" data-list="tasks">הכול</button></div>
-      <div id="homeTasks"></div>
       <div class="sec-title"><h2>פגישות קרובות <span class="em">📅</span></h2><button type="button" class="mini" data-act="meet">+ פגישה</button></div>
       <div id="meetBanner"></div>
       <div class="list" id="meetList"></div>
       <div class="foot" id="meetFoot"></div>
-      <div class="sec-title"><h2>אחרונות <span class="em">🧾</span></h2><button type="button" class="link" data-nav="expenses">הכול</button></div>
-      <div id="recentList"></div>
+      <div class="sec-title"><h2>מה על הפרק <span class="em">✨</span></h2><button type="button" class="link" data-nav="lists" data-list="tasks">הכול</button></div>
+      <div id="homeTasks"></div>
+      <div id="recentList" style="display:none"></div>
       <div class="foot" id="footHome"></div>
     </section>
 
     <!-- ===== הוצאות ===== -->
     <section class="view" id="view-expenses">
+      <div class="mm-title">Mitá mitá <span>☕️</span><small>הכסף המשותף שלנו</small></div>
       <div class="seg big exp-seg"><button type="button" data-nav="expenses" class="on">🧾 הוצאות</button><button type="button" data-nav="summary" class="">📊 סיכום</button></div>
       <div class="bignum-wrap">
         <div class="bn-label" id="expMonthLabel"></div>
@@ -713,6 +800,7 @@
 
     <!-- ===== סיכום ===== -->
     <section class="view" id="view-summary">
+      <div class="mm-title">Mitá mitá <span>☕️</span><small>הכסף המשותף שלנו</small></div>
       <div class="seg big exp-seg"><button type="button" data-nav="expenses" class="">🧾 הוצאות</button><button type="button" data-nav="summary" class="on">📊 סיכום</button></div>
       <div class="topbar">
         <button type="button" class="round" id="mPrev" aria-label="חודש קודם"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -721,6 +809,30 @@
       </div>
       <div id="summaryBody"></div>
       <div class="foot" id="foot2"></div>
+    </section>
+    <!-- ===== המרחב שלי ===== -->
+    <section class="view" id="view-me">
+      <div class="me-head"><div class="me-face" id="meFace"></div><div><h1 id="meTitle">המרחב שלי</h1><div class="muted" style="font-size:13.5px">🔒 רק אתה רואה את זה. נשמר בדרייב הפרטי שלך</div></div></div>
+      <div class="topbar">
+        <button type="button" class="round" id="meMPrev" aria-label="חודש קודם"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+        <div class="m" id="meMLabel"></div>
+        <button type="button" class="round" id="meMNext" aria-label="חודש הבא"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+      </div>
+      <div id="meBody"></div>
+    </section>
+
+    <!-- ===== צ'אט ===== -->
+    <section class="view" id="view-chat">
+      <div class="chat-head"><div class="chat-face" id="chatFace"></div><div><b id="chatName"></b><div class="muted" id="chatSub" style="font-size:12.5px"></div></div></div>
+      <div id="chatList" class="chat-list"></div>
+      <div class="chat-bar" id="chatBar">
+        <div class="chat-reply" id="chatReply" style="display:none"></div>
+        <div class="chat-row">
+          <button type="button" class="chat-gif" id="chatGif" aria-label="GIF">GIF</button>
+          <textarea id="chatInput" rows="1" placeholder="כתבו משהו…" enterkeyhint="send"></textarea>
+          <button type="button" class="chat-send" id="chatSend" aria-label="שליחה">➤</button>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -732,7 +844,7 @@
     </button>
     <button class="tab" type="button" data-view="expenses">
       <span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><path d="M7 15h3"/></svg></span>
-      <span class="tl">הוצאות</span>
+      <span class="tl" data-es="Mitá mitá">Mitá mitá</span>
     </button>
     <button class="fab" type="button" id="fab" aria-label="הוספה" data-label="הוספה">+</button>
     <button class="tab" type="button" data-view="lists" data-list="shop">
@@ -773,9 +885,10 @@
       <select id="currency" aria-label="מטבע"></select>
       <input id="amount" type="text" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="סכום">
     </div>
-    <div class="two receipt-two">
-      <button type="button" class="receipt-btn" id="receiptBtn">📸 צילום קבלה</button>
-      <button type="button" class="receipt-btn" id="shotBtn">🖼️ מצילום מסך</button>
+    <div class="receipt-three">
+      <button type="button" class="receipt-btn" id="receiptBtn">📸 קבלה</button>
+      <button type="button" class="receipt-btn" id="shotBtn">🖼️ צילום מסך</button>
+      <button type="button" class="receipt-btn" id="pasteBtn">📋 הדבקה</button>
     </div>
     <input type="file" id="receiptFile" accept="image/*" capture="environment" style="display:none">
     <input type="file" id="shotFile" accept="image/*" style="display:none">
@@ -823,6 +936,7 @@
       <div><div class="tl2">🔁 חוזרת כל חודש</div><div class="td" id="repeatHint">תיכנס לבד באותו יום בכל חודש</div></div>
       <span class="sw"><input type="checkbox" id="repeat"><span></span></span>
     </label>
+    <button type="button" class="btn-danger" id="delPersBtn" style="display:none">🗑️ מחיקה</button>
     <div class="err" id="addErr"></div>
   </div></div>
 
@@ -830,6 +944,7 @@
   <div class="overlay" id="confirmOverlay"><div class="sheet" id="confirmSheet"></div></div>
   <div class="overlay" id="settingsOverlay"><div class="sheet tall" id="settingsSheet"></div></div>
   <div class="overlay" id="settleOverlay"><div class="sheet" id="settleSheet"></div></div>
+  <div class="overlay" id="gifOverlay"><div class="sheet tall" id="gifSheet"></div></div>
   <div class="overlay" id="impOverlay"><div class="sheet tall" id="impSheet"></div></div>
   <div class="celebrate" id="celebrate" aria-hidden="true"></div>
   <div class="overlay" id="persOverlay"><div class="sheet" id="persSheet"></div></div>
@@ -1048,7 +1163,7 @@
 
     /* ================= התחברות עם גוגל ושיחה עם השרת ================= */
     var CFG = window.MITA_CONFIG || {};
-    var SCOPES = 'openid email profile https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.freebusy';
+    var SCOPES = 'openid email profile https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.freebusy https://www.googleapis.com/auth/drive.appdata';
     var auth = { token: '', exp: 0, email: '', picture: '' };
     function loadAuth() {
       try { var a = JSON.parse(store.get('mita.auth') || 'null'); if (a) auth = a; } catch (e) {}
@@ -1170,10 +1285,32 @@
     function celebrate(e, text) {
       var c = $('celebrate');
       if (!c) return;
-      c.innerHTML = anim(e, 150, 'big') + (text ? '<div class="ct">' + esc(text) + '</div>' : '');
+      c.innerHTML = '<div class="cg">' + anim(e, 150, 'big') + '</div>' + (text ? '<div class="ct">' + esc(text) + '</div>' : '');
       c.classList.remove('on'); void c.offsetWidth; c.classList.add('on');
       clearTimeout(celebT);
-      celebT = setTimeout(function () { c.classList.remove('on'); }, 2200);
+      var dur = 2200;
+      var key = state.settings && state.settings.giphyKey;
+      var mg = key && store.get('noanim') !== '1' && navigator.onLine !== false ? momentGif(e) : null;
+      if (mg) {
+        dur = 3600;
+        var show = function (url) {
+          var img = new Image();
+          img.onload = function () {
+            if (!c.classList.contains('on')) return;
+            var g = c.querySelector('.cg');
+            if (g) g.innerHTML = '<img class="giphy" src="' + esc(url) + '" alt=""><small class="pgiphy">Powered by GIPHY</small>';
+          };
+          img.src = url;
+        };
+        if (mg.url) show(mg.url);
+        else fetch('https://api.giphy.com/v1/gifs/random?rating=g&api_key=' + encodeURIComponent(key) + '&tag=' + encodeURIComponent(mg.tag))
+          .then(function (r) { return r.json(); }).then(function (j) {
+            var im = j && j.data && j.data.images && (j.data.images.fixed_height || j.data.images.downsized);
+            if (im && im.url && c.classList.contains('on')) show(im.url);
+          }).catch(function () {});
+      }
+      celebT = setTimeout(function () { c.classList.remove('on'); }, dur);
+      c.style.setProperty('--cdur', dur + 'ms');
     }
     /* ---------- 🇦🇷 מילה של היום ---------- */
     var AR_WORDS = [['Dale', 'יאללה / סבבה'], ['Bárbaro', 'מעולה'], ['Re copado', 'ממש מגניב'], ['Qué quilombo', 'איזה בלגן'], ['Mirá vos', 'תראה תראה'],
@@ -1395,72 +1532,60 @@
     }
 
     function renderHeroCards() {
-      var tod = timeOfDay();
-      var map = balances();
-      var keys = balanceCurrencies(map);
-      var hasExp = state.expenses.length > 0;
-      var bal;
-      if (!state.everLoaded) {
-        bal = _t('<div class="lbl">רגע, מכין מאטה…</div><div class="big">🧉</div>');
-      } else if (!hasExp) {
-        bal = _t('<div class="lbl">ברוכים הבאים ל-Mitá mitá</div><div class="big" style="font-size:30px">בואו נתחיל 👋</div>') +
-          _t('<button type="button" class="btn" data-act="expense">+ הוצאה ראשונה</button>');
-      } else if (!keys.length) {
-        bal = _t('<div class="lbl">הכול מאוזן</div><div class="big" style="font-size:34px">אין חובות 🥳</div><div class="sub">כל אחד שילם בדיוק את החלק שלו</div>');
+      var tod = timeOfDay(), today = todayISO(), now = new Date().toTimeString().slice(0, 5);
+      // 1) היום שלנו: מה הדבר הבא, בלי כסף
+      var ms = allMeetings().filter(function (m) { return m.date > today || (m.date === today && (m.endTime || m.startTime || '99') >= now); })
+        .sort(function (a, b) { return (a.date + a.startTime).localeCompare(b.date + b.startTime); });
+      var nx = ms[0], txt;
+      if (!state.everLoaded) txt = _t('<div class="lbl">רגע, מכין מאטה…</div><div class="big">🧉</div>');
+      else if (nx && (nx.date === today || nx.date === addDays(today, 1))) {
+        txt = '<div class="lbl">' + esc(nx.date === today ? _t('היום') : _t('מחר')) + (nx.startTime ? ' · ' + esc(nx.startTime) : '') + '</div>' +
+          '<div class="big" style="font-size:28px;letter-spacing:-.5px">' + esc(nx.title || _t('פגישה שלנו')) + '</div>' +
+          '<div class="sub">' + esc((nx.location ? '📍 ' + nx.location : '') + guestsLabel(nx.guests)) + '</div>';
       } else {
-        var cur = keys[0], w = whoLine(map[cur]);
-        var more = keys.slice(1).map(function (k) { return money(Math.abs(map[k]), k); }).join(' · ');
-        bal = '<div class="lbl">' + esc(w.txt) + '</div><div class="big num">' + esc(money(Math.abs(map[cur]), cur)) + '</div>' +
-          (more ? _t('<div class="sub">ועוד ') + esc(more) + '</div>' : '') +
-          _t('<button type="button" class="btn" data-act="settle">🤝 סגירת חוב</button>');
+        var idle = LANG === 'es' ? ['¿Unos mates?', '¿Salimos a caminar?', '¿Peli y pochoclos?', '¿Cocinamos algo rico?'] : [_t('אולי מאטה ביחד? 🧉'), _t('אולי הליכה קטנה? 🚶'), _t('ערב סרט? 🍿'), _t('לבשל משהו טעים? 🍳')];
+        txt = '<div class="lbl">' + esc(_t('אין תוכניות להיום')) + '</div><div class="big" style="font-size:30px">' + esc(idle[new Date().getDate() % idle.length]) + '</div>' +
+          '<button type="button" class="btn" data-act="meet">' + esc(_t('📅 לקבוע משהו')) + '</button>';
       }
-      var cards = '<div class="scene s-' + tod + '" data-nav="expenses"><div class="txt">' + bal + '</div>' + sceneEmojis(tod) + '</div>';
+      var cards = '<div class="scene s-' + tod + '" data-day="' + today + '"><div class="txt">' + txt + '</div>' + sceneEmojis(tod) + '</div>';
 
-      // החודש
-      var mk = todayISO().slice(0, 7);
-      var st = stats(function (e) { return monthKey(e.date) === mk; });
-      var top = Object.keys(st.cats).sort(function (a, b) { return st.cats[b] - st.cats[a]; }).slice(0, 4);
-      var mx = top.length ? st.cats[top[0]] : 1;
-      cards += _t('<div class="scene s-month" data-nav="summary"><div class="txt"><div class="lbl">הוצאות ') + esc(MONTHS[new Date().getMonth()]) + '</div>' +
-        '<div class="big num">' + esc(moneyRound(st.total, 'ILS')) + '</div><div class="sub">' + (st.count ? st.count + _t(' הוצאות עד עכשיו') : _t('עוד לא נרשמו הוצאות')) + '</div>' +
-        (top.length ? '<div class="mini-caps">' + top.map(function (c) {
-          return '<span><div><i style="height:' + Math.max(18, Math.round(st.cats[c] / mx * 100)) + '%"></i></div><small>' + catEmoji(c) + '</small></span>';
-        }).join('') + '</div>' : '') +
-        '</div><span class="e" style="top:16px;left:16px;font-size:26px;transform:rotate(-12deg)">🧾</span>' +
-        '<span class="e twinkle" style="top:22px;right:18px;font-size:20px">🪙</span></div>';
+      // 2) צ'אט
+      var ci = state.chatInfo || {}, lm = ci.last;
+      var prev = lm ? (lm.by === state.me ? _t('את/ה: ') : nameOf(lm.by) + ': ') + (lm.kind === 'gif' ? 'GIF 🎞️' : lm.text) : _t('עוד אין הודעות. תגידו שלום 👋');
+      cards += '<div class="scene s-chat" data-nav="chat"><div class="txt"><div class="lbl">' + esc(_t('הצ׳אט שלנו')) + '</div>' +
+        '<div class="big">' + (ci.unread ? '<span class="num">' + ci.unread + '</span> <small style="font-size:20px">' + esc(_t('חדשות')) + '</small>' : '💬') + '</div>' +
+        '<div class="sub chat-prev">' + esc(prev) + '</div></div>' +
+        '<span class="e" style="bottom:16px;left:14%;font-size:34px;transform:rotate(-10deg)">💌</span><span class="e twinkle" style="bottom:28px;right:14%;font-size:26px">🧉</span>' +
+        '<span class="e" style="bottom:12px;right:38%;font-size:22px">✨</span></div>';
 
-      // קניות
+      // 3) קניות
       var shopOpen = state.tasks.filter(function (t) { return t.kind === 'shop' && !t.done; }).length;
       cards += _t('<div class="scene s-shop" data-nav="lists" data-list="shop"><div class="txt"><div class="lbl">רשימת הקניות</div>') +
         '<div class="big num">' + shopOpen + '</div><div class="sub">' + (shopOpen ? (shopOpen === 1 ? _t('פריט מחכה') : _t('פריטים מחכים')) : _t('הכול בבית 🎉')) + '</div></div>' +
         '<div class="shelf"></div><span class="e" style="bottom:12px;right:12%;font-size:42px;z-index:2">🛒</span>' +
         '<span class="e" style="bottom:16px;left:10%;font-size:28px;z-index:2">🥖</span><span class="e" style="bottom:14px;left:26%;font-size:26px;z-index:2">🥕</span>' +
-        '<span class="e" style="bottom:14px;left:42%;font-size:26px;z-index:2">🧀</span><span class="e" style="bottom:14px;right:34%;font-size:24px;z-index:2">🍎</span></div>';
+        '<span class="e" style="bottom:14px;left:42%;font-size:26px;z-index:2">🧀</span><span class="e" style="bottom:14px;right:34%;font-size:24px;z-index:2">🧉</span></div>';
 
-      // תקציב
-      var budgets = cats().filter(function (c) { return c.budget > 0; });
-      if (budgets.length) {
-        var sumB = 0, sumS = 0;
-        budgets.forEach(function (c) { sumB += c.budget; sumS += Math.min(st.cats[c.name] || 0, Infinity); });
-        var left = sumB - sumS;
-        cards += '<div class="scene s-budget" data-nav="summary"><div class="txt"><div class="lbl">' + (left >= 0 ? _t('נשאר מהתקציב החודש') : _t('עברתם את התקציב ב')) + '</div>' +
-          '<div class="big num">' + esc(moneyRound(Math.abs(left), 'ILS')) + _t('</div><div class="sub">מתוך ') + esc(moneyRound(sumB, 'ILS')) + _t(' ב-') + budgets.length + _t(' קטגוריות</div></div>') +
-          '<span class="e" style="bottom:14px;left:50%;margin-left:-30px;font-size:60px">🐷</span>' +
-          '<span class="e twinkle" style="bottom:86px;left:58%;font-size:20px">🪙</span><span class="e twinkle" style="bottom:70px;left:36%;font-size:16px;animation-delay:-1s">🪙</span></div>';
-      }
+      // 4) Mitá mitá: עדין, בלי "מי חייב למי" בכותרת
+      var map = balances(), keys = balanceCurrencies(map);
+      var mk = today.slice(0, 7), st = stats(function (e) { return monthKey(e.date) === mk; });
+      var mm = !state.expenses.length ? _t('בואו נרשום את ההוצאה הראשונה') : !keys.length ? _t('הכול מאוזן ✨') : _t('יש חשבון פתוח קטן');
+      cards += '<div class="scene s-month" data-nav="expenses"><div class="txt"><div class="lbl">Mitá mitá ☕️</div><div class="big" style="font-size:28px">' + esc(mm) + '</div>' +
+        '<div class="sub">' + esc(_t('הוצאנו החודש ') + moneyRound(st.total, 'ILS')) + (keys.length ? ' · ' + esc(whoLine(map[keys[0]]).txt + ' ' + money(Math.abs(map[keys[0]]), keys[0])) : '') + '</div></div>' +
+        '<span class="e" style="bottom:18px;left:50%;margin-left:-28px;font-size:54px">🐷</span><span class="e twinkle" style="top:22px;right:18px;font-size:20px">🪙</span></div>';
       $('heroCards').innerHTML = cards;
     }
 
     function renderQuick() {
       var q = [
-        ['tone-y', '💸', _t('הוצאה חדשה'), _t('מי שילם, ואיך מתחלקים?'), _t('כסף'), 'expense'],
+        ['tone-t', '💬', _t('צ׳אט'), _t('מה נשמע? GIF?'), _t('שנינו'), 'chat'],
         ['tone-m', '🛒', _t('לקניות'), _t('משהו נגמר בבית?'), _t('בית'), 'shop'],
         ['tone-b', '✅', _t('משימה'), _t('מה צריך לעשות ועד מתי?'), _t('שנינו'), 'task'],
-        ['tone-t', '📅', _t('פגישה'), _t('נכנס ליומן של שניכם'), _t('יומן'), 'meet'],
-        ['tone-o', '🤝', _t('סגירת חוב'), _t('מלאה או חלקית'), _t('כסף'), 'settle']
+        ['tone-c', '📅', _t('פגישה'), _t('עם חברים או רק אנחנו'), _t('יומן'), 'meet'],
+        ['tone-y', '💸', _t('הוצאה חדשה'), _t('משותפת או אישית'), 'Mitá mitá', 'expense']
       ];
       $('quickCards').innerHTML = q.map(function (c) {
-        return '<button type="button" class="qcard ' + c[0] + '" data-act="' + c[5] + '"><b>' + c[1] + ' ' + esc(c[2]) + '</b><p>' + esc(c[3]) + '</p>' +
+        return '<button type="button" class="qcard ' + c[0] + '" ' + (c[5] === 'chat' ? 'data-nav="chat"' : 'data-act="' + c[5] + '"') + '><b>' + c[1] + ' ' + esc(c[2]) + '</b><p>' + esc(c[3]) + '</p>' +
           _t('<div class="qfoot"><span>עכשיו</span><span class="pill">') + esc(c[4]) + '</span></div></button>';
       }).join('');
     }
@@ -2023,10 +2148,29 @@
       }
       h += _t('<div class="sec-title"><h2>התנועות שלי <span class="em">🧾</span></h2></div>');
       h += r.items.length ? '<div class="list">' + r.items.map(personalRowHtml).join('') + '</div>' : _t('<div class="empty" style="padding:14px">אין עדיין הכנסות או הוצאות אישיות בחודש הזה</div>');
-      h += _t('<div class="hint" style="text-align:center;margin-top:14px">🔒 באפליקציה רק אתה רואה את המסך הזה. (מי שפותח את גיליון הגוגל עצמו יכול לראות הכול)</div>');
+      h += _t('<div class="hint" style="text-align:center;margin-top:14px">🔒 נשמר בתיקייה פרטית בגוגל דרייב שלך. אף אחד אחר לא רואה את זה, גם לא בגיליון המשותף.</div>');
       return h;
     }
 
+    function meMonths() {
+      var set = {};
+      (state.personal || []).forEach(function (e) { if (e.date) set[monthKey(e.date)] = true; });
+      state.expenses.forEach(function (e) { if (e.date) set[monthKey(e.date)] = true; });
+      set[todayISO().slice(0, 7)] = true;
+      return Object.keys(set).sort().reverse();
+    }
+    function renderMe() {
+      var months = meMonths();
+      if (!state.meMonth || months.indexOf(state.meMonth) < 0) state.meMonth = months[0];
+      var i = months.indexOf(state.meMonth);
+      $('meMPrev').disabled = !months[i + 1];
+      $('meMNext').disabled = i <= 0;
+      $('meMLabel').textContent = monthLabel(state.meMonth + '-01');
+      $('meTitle').textContent = _t('המרחב של ') + nameOf(state.me) + ' 🙋';
+      var f = faceOf(state.me);
+      $('meFace').innerHTML = f.url ? '<img src="' + esc(f.url) + '" alt="" referrerpolicy="no-referrer">' : esc(f.emoji || f.letter);
+      $('meBody').innerHTML = !state.identified ? _t('<div class="empty">צריך להתחבר עם אחד האימיילים שבהגדרות</div>') : personalErrHtml() + mineHtml(state.meMonth);
+    }
     function renderSummary() {
       var months = monthOptions();
       if (!state.month || months.indexOf(state.month) < 0) state.month = months[0];
@@ -2037,7 +2181,7 @@
       var mk = state.month;
       var scopeSeg = state.identified ? '<div class="seg sum-seg"><button type="button" data-sumscope="us" class="' + (state.sumScope !== 'me' ? 'on' : '') + _t('">👫 שלנו</button>') +
         '<button type="button" data-sumscope="me" class="' + (state.sumScope === 'me' ? 'on' : '') + _t('">🙋 שלי</button></div>') : '';
-      if (state.sumScope === 'me' && state.identified) { $('summaryBody').innerHTML = scopeSeg + mineHtml(mk); return; }
+      scopeSeg = '';
       var st = stats(function (e) { return monthKey(e.date) === mk; });
       var body = scopeSeg + _t('<div class="bignum-wrap"><div class="bn-label">הוצאתם יחד</div><div class="bignum num">') + esc(moneyRound(st.total, 'ILS')) + '</div>' +
         '<div class="bn-sub">' + (st.count ? st.count + _t(' הוצאות. תחגגו את מה ששווה, ותפקחו עין על השאר 😉') : _t('חודש שקט, אין הוצאות 🧘')) + '</div>' +
@@ -2114,7 +2258,8 @@
 
     /* ================= ניווט וטעינה ================= */
     function setView(v, sub) {
-      if (['home', 'expenses', 'lists', 'summary'].indexOf(v) < 0) v = 'home';
+      if (['home', 'expenses', 'lists', 'summary', 'me', 'chat'].indexOf(v) < 0) v = 'home';
+      if (state.view === 'chat' && v !== 'chat') chatStop();
       if (v === 'lists' && sub) { state.list = sub; store.set('list', sub); }
       state.view = v;
       var views = document.querySelectorAll('.view');
@@ -2126,6 +2271,8 @@
       }
       renderView();
       try { history.replaceState(null, '', '#' + v + (v === 'lists' ? '-' + state.list : '')); } catch (e) {}
+      document.body.classList.toggle('in-chat', v === 'chat');
+      if (v === 'chat') chatStart();
       window.scrollTo(0, 0);
     }
 
@@ -2134,6 +2281,9 @@
       if (state.view === 'expenses') renderExpenses();
       if (state.view === 'lists') renderLists();
       if (state.view === 'summary') renderSummary();
+      if (state.view === 'me') renderMe();
+      if (state.view === 'chat') renderChat();
+      renderChatBadge();
     }
 
     function renderAll() {
@@ -2187,8 +2337,10 @@
         state.tasks = res.tasks || [];
         state.meetings = res.meetings || [];
         state.recurring = res.recurring || [];
-        state.personal = res.personal || [];
-        state.pbudget = res.pbudget || { total: 0, cats: {} };
+        state.chatInfo = res.chat || { unread: 0, lastTs: 0 };
+        var legacyP = res.personal || [], legacyB = res.pbudget || null;
+        if (!state.pReady) { state.personal = legacyP; state.pbudget = legacyB || { total: 0, cats: {} }; }
+        setTimeout(function () { loadPersonal(legacyP, legacyB); }, 0);
         state.rates = res.rates || { ILS: 1 };
         state.sheetUrl = res.sheetUrl || '';
         state.appUrl = res.appUrl || '';
@@ -2336,6 +2488,8 @@
       $('repeat').checked = !!(opts.personal && e && e.repeat === 'monthly');
       $('repeatRow').style.display = e && !opts.personal ? 'none' : '';
       setScope(state.draft.scope, !!e);
+      $('delPersBtn').style.display = e && opts.personal ? '' : 'none';
+      state.draft.editRow = e && opts.personal ? e : null;
       $('addErr').textContent = '';
       $('receiptPrev').style.display = 'none';
       $('receiptFile').value = '';
@@ -2419,12 +2573,11 @@
       var btn = $('saveBtn');
       if (btn.disabled) return;
       btn.disabled = true; btn.textContent = _t('שומר…');
-      api('apiSavePersonal', [payload]).then(function (res) {
+      personalSave(payload).then(function (res) {
         btn.disabled = false; btn.textContent = _t('שמירה');
         if (!res || !res.ok) throw new Error((res && res.error) || _t('שמירה נכשלה'));
         closeOv('addOverlay');
         toast(d.editId ? _t('עודכן ✏️') : _t('נשמר אצלך בלבד 🔒'));
-        load();
       }).catch(function (e) { btn.disabled = false; btn.textContent = _t('שמירה'); err.textContent = _t('לא הצלחתי לשמור: ') + errMsg(e); });
     }
 
@@ -2495,7 +2648,7 @@
     }
     function pickMerchant(text) {
       var m = /(?:בבית העסק|בית העסק|בית עסק|אצל|merchant|comercio)\s*[:\-]?\s*([^\n,.\d₪$€]{2,40})/i.exec(String(text || ''));
-      return m ? m[1].trim() : '';
+      return m ? m[1].replace(/\s+(בתאריך|ביום|בכרטיס|בסך|אושר|on|el|con|card)(\s.*)?$/i, '').trim() : '';
     }
     function pickAmount(text) {
       var lines = String(text || '').split(/\n+/);
@@ -2566,6 +2719,50 @@
           status.textContent = filled.length ? _t('מילאתי: ') + filled.join(' · ') + _t('. כדאי לבדוק') : _t('לא הצלחתי לזהות. אפשר למלא ידנית');
         }).catch(function () { status.textContent = _t('לא הצלחתי לקרוא. אפשר למלא ידנית'); });
       }).catch(function () { toast(_t('לא הצלחתי לפתוח את התמונה')); });
+    }
+
+    /** ממלא את הטופס הפתוח מטקסט (SMS של חיוב, הודעה מהבנק וכו') */
+    function fillFromText(text) {
+      var ca = pickCurrencyAmount(text);
+      var amount = (ca && ca.amount) || pickAmount(text);
+      var filled = [];
+      if (amount && !num($('amount').value)) { $('amount').value = amount; filled.push(_t('סכום ') + amount); }
+      if (ca && ca.currency && amount === ca.amount && CURRENCIES.indexOf(ca.currency) >= 0) $('currency').value = ca.currency;
+      var d = pickDate(text);
+      if (d && $('date').value === todayISO()) { $('date').value = d; filled.push(_t('תאריך')); }
+      var t = pickMerchant(text) || pickTitle(text);
+      if (t && !$('desc').value.trim()) { $('desc').value = t.slice(0, 42); filled.push(_t('שם העסק')); }
+      if (typeof updateSplitPreview === 'function') updateSplitPreview();
+      toast(filled.length ? _t('מילאתי: ') + filled.join(' · ') + _t('. כדאי לבדוק') : _t('לא מצאתי סכום בטקסט 🤔'));
+    }
+    /** הדבקה: תמונה (צילום מסך שהועתק) או טקסט */
+    function pasteToExpense() {
+      if (!navigator.clipboard) { toast(_t('אפשר ללחוץ לחיצה ארוכה על התיאור ← הדבקה')); $('desc').focus(); return; }
+      var tryText = function () {
+        if (!navigator.clipboard.readText) throw new Error('x');
+        return navigator.clipboard.readText().then(function (t) { if (String(t || '').trim()) fillFromText(t); else toast(_t('הלוח ריק. מעתיקים צילום מסך או טקסט ואז מדביקים')); });
+      };
+      (navigator.clipboard.read ? navigator.clipboard.read() : Promise.reject(new Error('noread'))).then(function (items) {
+        for (var i = 0; i < items.length; i++) {
+          var it = items[i];
+          var imgType = (it.types || []).filter(function (t) { return /^image\//.test(t); })[0];
+          if (imgType) return it.getType(imgType).then(function (blob) { pickReceipt(blob, true); });
+          if ((it.types || []).indexOf('text/plain') >= 0) return it.getType('text/plain').then(function (b) { return b.text(); }).then(fillFromText);
+        }
+        toast(_t('הלוח ריק. מעתיקים צילום מסך או טקסט ואז מדביקים'));
+      }).catch(function () {
+        try { return tryText().catch(function () { toast(_t('לא קיבלתי גישה ללוח. אפשר ללחוץ לחיצה ארוכה על התיאור ← הדבקה')); }); }
+        catch (e) { toast(_t('אפשר ללחוץ לחיצה ארוכה על התיאור ← הדבקה')); }
+      });
+    }
+    function onExpensePaste(ev) {
+      var cd = ev.clipboardData;
+      if (!cd) return;
+      var files = cd.files && cd.files.length ? cd.files : null;
+      if (files && /^image\//.test(files[0].type)) { ev.preventDefault(); pickReceipt(files[0], true); return; }
+      var tx = cd.getData('text/plain') || '';
+      // טקסט ארוך (הודעת חיוב) מודבק לשדה: מפענחים במקום להדביק אותו כמו שהוא
+      if (tx.length > 25 && /\d/.test(tx) && ev.target && ev.target.id !== 'note') { ev.preventDefault(); fillFromText(tx); }
     }
 
     /** פתיחת טופס הוצאה מטקסט (קיצור דרך של האייפון שקורא צילום מסך) */
@@ -2909,6 +3106,392 @@
       rd.readAsText(file, 'utf-8');
     }
 
+
+    /* ================= המרחב האישי: נשמר בגוגל דרייב של כל אחד (תיקייה מוסתרת של האפליקציה) =================
+     * רק מי שמחובר יכול לקרוא את הקובץ שלו. הוא לא עובר דרך הגיליון המשותף ולא דרך השרת. */
+    var PFILE = 'mita-personal.json';
+    function drive(method, url, body, ctype) {
+      if (!tokenValid()) { needLogin(); return Promise.reject(new Error(_t('צריך להתחבר מחדש'))); }
+      var h = { Authorization: 'Bearer ' + auth.token };
+      if (ctype) h['Content-Type'] = ctype;
+      return fetch(url, { method: method, headers: h, body: body }).then(function (r) {
+        if (r.status === 204) return {};
+        return r.text().then(function (t) {
+          var j = {}; try { j = t ? JSON.parse(t) : {}; } catch (e) { j = { raw: t }; }
+          if (!r.ok) {
+            var msg = (j.error && j.error.message) || ('Drive ' + r.status);
+            var err = new Error(msg);
+            err.status = r.status;
+            err.scope = r.status === 403 && /insufficient|scope/i.test(msg);
+            err.disabled = r.status === 403 && /has not been used|disabled/i.test(msg);
+            throw err;
+          }
+          return j;
+        });
+      });
+    }
+    function emptyDoc() { return { v: 1, items: [], budget: { total: 0, cats: {} }, skips: [] }; }
+    function readDoc() {
+      var findUrl = 'https://www.googleapis.com/drive/v3/files?' + qs({ spaces: 'appDataFolder', q: "name='" + PFILE + "' and trashed=false", fields: 'files(id,modifiedTime)', pageSize: '5' });
+      return drive('GET', findUrl).then(function (r) {
+        var f = (r.files || [])[0];
+        if (!f) return { id: '', doc: null };
+        return drive('GET', 'https://www.googleapis.com/drive/v3/files/' + f.id + '?alt=media').then(function (doc) {
+          if (!doc || !Array.isArray(doc.items)) doc = emptyDoc();
+          doc.skips = doc.skips || []; doc.budget = doc.budget || { total: 0, cats: {} };
+          return { id: f.id, doc: doc };
+        });
+      });
+    }
+    function writeDoc(id, doc) {
+      doc.updatedAt = new Date().toISOString();
+      var json = JSON.stringify(doc);
+      if (id) return drive('PATCH', 'https://www.googleapis.com/upload/drive/v3/files/' + id + '?uploadType=media', json, 'application/json').then(function () { return id; });
+      var bd = 'mita' + Date.now();
+      var body = '--' + bd + '\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n' + JSON.stringify({ name: PFILE, parents: ['appDataFolder'] }) +
+        '\r\n--' + bd + '\r\nContent-Type: application/json\r\n\r\n' + json + '\r\n--' + bd + '--';
+      return drive('POST', 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id', body, 'multipart/related; boundary=' + bd).then(function (r) { return r.id; });
+    }
+    /** משכורת/הוצאה קבועה: יוצרים עותק לכל חודש שעבר, עד היום */
+    function expandRecurring(doc) {
+      var today = todayISO(), nowMk = today.slice(0, 7), added = 0;
+      var have = {};
+      doc.items.forEach(function (x) { if (x.src) have[x.src + '|' + String(x.date).slice(0, 7)] = 1; });
+      (doc.skips || []).forEach(function (k) { have[k] = 1; });
+      doc.items.slice().forEach(function (t) {
+        if (t.repeat !== 'monthly' || t.src) return;
+        var y = +t.date.slice(0, 4), m = +t.date.slice(5, 7), d = +t.date.slice(8, 10);
+        for (var g = 0; g < 36; g++) {
+          m++; if (m > 12) { m = 1; y++; }
+          var mk = y + '-' + String(m).padStart(2, '0');
+          if (mk > nowMk) break;
+          var date = mk + '-' + String(Math.min(d, new Date(y, m, 0).getDate())).padStart(2, '0');
+          if (date > today) break;
+          if (have[t.id + '|' + mk]) continue;
+          doc.items.push({ id: 'p' + Date.now() + '_' + g + '_' + added, kind: t.kind, date: date, amount: t.amount, currency: t.currency, category: t.category,
+            description: t.description, note: t.note, repeat: '', src: t.id });
+          have[t.id + '|' + mk] = 1; added++;
+        }
+      });
+      return added;
+    }
+    var pdocId = '';
+    function applyDoc(doc) {
+      state.personal = doc.items.slice();
+      state.pbudget = doc.budget || { total: 0, cats: {} };
+      state.pReady = true; state.pErr = null;
+    }
+    /** טעינה (נקרא אחרי כל load). legacy = מה שעוד שמור בגיליון המשותף מפעם, להעברה חד-פעמית */
+    function loadPersonal(legacy, legacyBudget) {
+      if (!state.identified) return Promise.resolve();
+      return readDoc().then(function (r) {
+        var doc = r.doc, mig = false;
+        if (!doc) doc = emptyDoc();
+        if (legacy && legacy.length) {
+          var ids = {}; doc.items.forEach(function (x) { ids[x.id] = 1; });
+          legacy.forEach(function (x) { if (!ids[x.id]) { doc.items.push(x); mig = true; } });
+          if (legacyBudget && (num(legacyBudget.total) > 0 || Object.keys(legacyBudget.cats || {}).length) && !(num(doc.budget.total) > 0)) { doc.budget = legacyBudget; mig = true; }
+        }
+        var added = expandRecurring(doc);
+        var p = (mig || added || !r.id) && (doc.items.length || mig) ? writeDoc(r.id, doc).then(function (id) { pdocId = id; }) : Promise.resolve(pdocId = r.id);
+        return p.then(function () {
+          applyDoc(doc);
+          if (mig) api('apiPurgePersonal', []).then(function () { toast(_t('🔒 המידע האישי עבר לדרייב הפרטי שלך')); }).catch(function () {});
+          renderView();
+        });
+      }).catch(function (e) {
+        try { console.warn('personal', e && e.message); } catch (x) {}
+        state.pErr = e; state.pReady = false;
+        if (legacy) { state.personal = legacy; state.pbudget = legacyBudget || state.pbudget; }
+        renderView();
+      });
+    }
+    /** שינוי: קוראים את הגרסה העדכנית, משנים, שומרים */
+    function mutatePersonal(fn) {
+      return readDoc().then(function (r) {
+        var doc = r.doc || emptyDoc();
+        var out = fn(doc);
+        expandRecurring(doc);
+        return writeDoc(r.id || pdocId, doc).then(function (id) { pdocId = id; applyDoc(doc); renderView(); return out; });
+      });
+    }
+    function personalSave(p) {
+      return mutatePersonal(function (doc) {
+        var row = { id: p.id || ('p' + Date.now() + Math.floor(Math.random() * 1000)), kind: p.kind === 'inc' ? 'inc' : 'exp', date: p.date || todayISO(),
+          amount: Math.round(num(p.amount) * 100) / 100, currency: p.currency || 'ILS', category: p.category || '', description: String(p.description || '').slice(0, 120),
+          note: String(p.note || '').slice(0, 300), repeat: p.repeat === 'monthly' ? 'monthly' : '', src: '' };
+        for (var i = 0; i < doc.items.length; i++) if (doc.items[i].id === row.id) { row.src = doc.items[i].src || ''; doc.items[i] = row; return { ok: true, id: row.id }; }
+        doc.items.push(row);
+        return { ok: true, id: row.id };
+      });
+    }
+    function personalDelete(id) {
+      return mutatePersonal(function (doc) {
+        var x = null;
+        doc.items = doc.items.filter(function (it) { if (it.id === id) { x = it; return false; } return true; });
+        if (x && x.src) doc.skips.push(x.src + '|' + String(x.date).slice(0, 7));
+        return { ok: !!x };
+      });
+    }
+    function personalBudgetSave(b) {
+      return mutatePersonal(function (doc) { doc.budget = { total: num(b.total), cats: b.cats || {} }; return { ok: true, pbudget: doc.budget }; });
+    }
+    function personalAddMany(rows) {
+      return mutatePersonal(function (doc) {
+        rows.forEach(function (r, i) { doc.items.push({ id: 'p' + Date.now() + '_' + i, kind: 'exp', date: r.date, amount: r.amount, currency: r.currency || 'ILS', category: r.category || '', description: r.description || '', note: _t('מיובא'), repeat: '', src: '' }); });
+        return rows.length;
+      });
+    }
+    function personalErrHtml() {
+      var e = state.pErr;
+      if (!e) return '';
+      var msg = e.scope ? _t('צריך לאשר לאפליקציה גישה לתיקייה הפרטית שלה בדרייב שלך (פעם אחת).')
+        : e.disabled ? _t('ב-Google Cloud צריך להפעיל את Google Drive API (כמו שעשינו עם היומן).') : _t('לא הצלחתי לקרוא את הדרייב: ') + errMsg(e);
+      return '<div class="banner" style="margin:10px 0">🔒 ' + esc(msg) + (e.scope ? ' <button type="button" class="chip" data-reauth>' + esc(_t('אישור')) + '</button>' : '') + '</div>';
+    }
+
+    /* ================= צ'אט ================= */
+    var chat = { msgs: [], since: 0, timer: null, seen: { A: 0, B: 0 }, busy: false, reply: null, open: null };
+    function chatStart() {
+      if (!state.identified) return;
+      chatPoll(true);
+      clearInterval(chat.timer);
+      chat.timer = setInterval(function () { if (!document.hidden) chatPoll(false); }, 4000);
+    }
+    function chatStop() { clearInterval(chat.timer); chat.timer = null; }
+    function chatPoll(full) {
+      if (chat.busy) return;
+      chat.busy = true;
+      api('apiChatList', [full || !chat.since ? 0 : chat.since]).then(function (r) {
+        chat.busy = false;
+        if (!r || !r.ok) return;
+        if (r.full) chat.msgs = r.msgs;
+        else r.msgs.forEach(function (m) { if (!chat.msgs.some(function (x) { return x.id === m.id; })) chat.msgs.push(m); });
+        chat.msgs = chat.msgs.filter(function (m) { return String(m.id).indexOf('tmp') !== 0 || !chat.msgs.some(function (x) { return x.id !== m.id && x.ts && x.text === m.text && x.by === m.by && Math.abs(x.ts - m.ts) < 60000 && String(x.id).indexOf('tmp') !== 0; }); });
+        chat.msgs.sort(function (a, b) { return a.ts - b.ts; });
+        chat.seen = r.seen || chat.seen;
+        var newest = chat.msgs.length ? chat.msgs[chat.msgs.length - 1].ts : 0;
+        var grew = newest > chat.since;
+        chat.since = Math.max(chat.since, r.now ? r.now - 1500 : newest, newest);
+        if (state.view === 'chat') {
+          renderChatList(grew || full || r.full);
+          var lastOther = 0;
+          chat.msgs.forEach(function (m) { if (m.by !== state.me) lastOther = Math.max(lastOther, m.ts); });
+          if (lastOther > (chat.seen[state.me] || 0)) { chat.seen[state.me] = lastOther; api('apiChatSeen', [lastOther]).catch(function () {}); }
+          if (state.chatInfo) state.chatInfo.unread = 0;
+          renderChatBadge();
+        }
+      }).catch(function () { chat.busy = false; });
+    }
+    function renderChatBadge() {
+      var n = (state.chatInfo && state.chatInfo.unread) || 0;
+      var b = $('chatBadge');
+      if (b) { b.textContent = n > 9 ? '9+' : n || ''; b.style.display = n ? '' : 'none'; }
+    }
+    function renderChat() {
+      var o = other(state.me);
+      $('chatName').textContent = nameOf(o);
+      $('chatFace').innerHTML = faceHtml(o, 'cface');
+      $('chatSub').textContent = _t('רק שנינו 💛');
+      renderChatList(true);
+    }
+    var REACTS = ['❤️', '😂', '😮', '👍', '🧉', '🔥'];
+    function chatTime(ts) {
+      var d = new Date(ts), iso = isoOf(d), t = d.toTimeString().slice(0, 5);
+      return iso === todayISO() ? t : dayLabel(iso) + ' ' + t;
+    }
+    function linkify(t) {
+      return esc(t).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/\n/g, '<br>');
+    }
+    function renderChatList(scroll) {
+      var box = $('chatList');
+      if (!box) return;
+      var nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 120;
+      if (!chat.msgs.length) {
+        box.innerHTML = '<div class="chat-empty">' + anim('👋', 64) + '<p>' + esc(_t('עוד לא דיברתם פה. תתחילו עם GIF?')) + '</p></div>';
+        return;
+      }
+      var byId = {};
+      chat.msgs.forEach(function (m) { byId[m.id] = m; });
+      var lastMine = null;
+      chat.msgs.forEach(function (m) { if (m.by === state.me) lastMine = m; });
+      var html = '', lastDay = '';
+      chat.msgs.forEach(function (m) {
+        var day = isoOf(new Date(m.ts || Date.now()));
+        if (day !== lastDay) { html += '<div class="chat-day">' + esc(day === todayISO() ? _t('היום') : day === addDays(todayISO(), -1) ? _t('אתמול') : dayLabel(day)) + '</div>'; lastDay = day; }
+        var mine = m.by === state.me;
+        var rep = m.replyTo && byId[m.replyTo] ? '<div class="chat-q">' + esc((byId[m.replyTo].kind === 'gif' ? 'GIF 🎞️ ' : '') + String(byId[m.replyTo].text || '').slice(0, 60)) + '</div>' : '';
+        var re = Object.keys(m.reactions || {}).map(function (k) { return m.reactions[k]; });
+        var onlyEmoji = !m.gif && /^(\p{Extended_Pictographic}|‍|️|\s){1,8}$/u.test(m.text || '');
+        html += '<div class="msg ' + (mine ? 'mine' : 'theirs') + (String(m.id).indexOf('tmp') === 0 ? ' pending' : '') + '" data-msg="' + esc(m.id) + '">' +
+          '<div class="bub' + (m.gif ? ' has-gif' : '') + (onlyEmoji ? ' big-emo' : '') + '">' + rep +
+          (m.gif ? '<img class="cgif" src="' + esc(m.gif) + '" alt="GIF" loading="lazy">' : '') +
+          (m.text ? '<div class="mt" dir="auto">' + linkify(m.text) + '</div>' : '') +
+          '<span class="mtime">' + esc(chatTime(m.ts || Date.now())) + (mine && lastMine === m && (chat.seen[other(state.me)] || 0) >= m.ts ? ' · ' + esc(_t('נקרא')) + ' ✓✓' : '') + '</span></div>' +
+          (re.length ? '<div class="reacts">' + re.join('') + '</div>' : '') + '</div>';
+      });
+      html += '<div class="giphy-note">Powered by GIPHY</div>';
+      box.innerHTML = html;
+      if (scroll || nearBottom) setTimeout(function () { box.scrollTop = box.scrollHeight; window.scrollTo(0, document.body.scrollHeight); }, 30);
+    }
+    function chatSend(text, gif) {
+      text = String(text || '').trim();
+      if (!text && !gif) return;
+      var tmp = { id: 'tmp' + Date.now(), ts: Date.now(), by: state.me, kind: gif ? 'gif' : 'text', text: text, gif: gif || '', replyTo: chat.reply ? chat.reply.id : '', reactions: {} };
+      chat.msgs.push(tmp);
+      var replyTo = tmp.replyTo;
+      setReply(null);
+      renderChatList(true);
+      api('apiChatSend', [{ text: text, gif: gif || '', replyTo: replyTo }]).then(function (r) {
+        if (!r || !r.ok) throw new Error((r && r.error) || 'x');
+        tmp.id = r.id; tmp.ts = r.ts;
+        renderChatList(false);
+      }).catch(function (e) {
+        chat.msgs = chat.msgs.filter(function (m) { return m !== tmp; });
+        renderChatList(false);
+        if (!gif) $('chatInput').value = text;
+        toast(_t('ההודעה לא נשלחה: ') + errMsg(e));
+      });
+    }
+    function setReply(m) {
+      chat.reply = m;
+      var b = $('chatReply');
+      if (!m) { b.style.display = 'none'; b.innerHTML = ''; return; }
+      b.style.display = '';
+      b.innerHTML = '<span>↩️ ' + esc(nameOf(m.by)) + ': ' + esc(m.kind === 'gif' ? 'GIF 🎞️' : String(m.text).slice(0, 60)) + '</span><button type="button" data-unreply>✕</button>';
+    }
+    function msgMenu(id) {
+      var m = null;
+      chat.msgs.forEach(function (x) { if (x.id === id) m = x; });
+      if (!m || String(id).indexOf('tmp') === 0) return;
+      var mine = m.by === state.me;
+      $('confirmSheet').innerHTML = '<div class="grab"></div><div class="react-bar">' + REACTS.map(function (r) {
+        return '<button type="button" data-react="' + r + '" class="' + ((m.reactions || {})[state.me] === r ? 'on' : '') + '">' + r + '</button>'; }).join('') + '</div>' +
+        '<div class="confirm-actions"><button type="button" class="alt" data-k="reply">' + esc(_t('↩️ תגובה')) + '</button>' +
+        (m.text ? '<button type="button" class="alt" data-k="copy">' + esc(_t('📋 העתקה')) + '</button>' : '') +
+        (mine ? '<button type="button" class="no" data-k="del">' + esc(_t('🗑️ מחיקה')) + '</button>' : '') +
+        '<button type="button" class="no" data-k="">' + esc(_t('סגירה')) + '</button></div>';
+      openOv('confirmOverlay');
+      $('confirmSheet').onclick = function (ev) {
+        var r = ev.target.closest('[data-react]');
+        if (r) {
+          var em = r.getAttribute('data-react');
+          m.reactions = m.reactions || {};
+          if (m.reactions[state.me] === em) delete m.reactions[state.me]; else m.reactions[state.me] = em;
+          closeOv('confirmOverlay'); renderChatList(false);
+          if (em === '❤️' || em === '🧉') burst([em], null, null, 5);
+          api('apiChatSend', [{ kind: 'react', target: m.id, emoji: em }]).catch(function () {});
+          return;
+        }
+        var b = ev.target.closest('[data-k]');
+        if (!b) return;
+        closeOv('confirmOverlay');
+        var k = b.getAttribute('data-k');
+        if (k === 'reply') { setReply(m); $('chatInput').focus(); }
+        if (k === 'copy') { try { navigator.clipboard.writeText(m.text); toast(_t('הועתק')); } catch (e) {} }
+        if (k === 'del') {
+          chat.msgs = chat.msgs.filter(function (x) { return x !== m; }); renderChatList(false);
+          api('apiChatDelete', [m.id]).catch(function () {});
+        }
+      };
+    }
+
+    /* ================= GIFs: חיפוש ב-GIPHY ================= */
+    var gifPick = { mode: 'chat', key: '', q: '', items: [], loading: false };
+    function giphyKey() { return (state.settings && state.settings.giphyKey) || ''; }
+    function giphySearch(q) {
+      var k = giphyKey();
+      if (!k) return Promise.reject(new Error(_t('אין מפתח GIPHY בהגדרות')));
+      var url = q ? 'https://api.giphy.com/v1/gifs/search?' + qs({ api_key: k, q: q, limit: '24', rating: 'g', lang: LANG === 'es' ? 'es' : 'he' })
+        : 'https://api.giphy.com/v1/gifs/trending?' + qs({ api_key: k, limit: '24', rating: 'g' });
+      return fetch(url).then(function (r) { return r.json(); }).then(function (j) {
+        return (j.data || []).map(function (g) {
+          var im = g.images || {};
+          return { id: g.id, thumb: (im.fixed_width_small || im.fixed_width || {}).url || '', url: (im.fixed_height || im.downsized || {}).url || '' };
+        }).filter(function (x) { return x.url; });
+      });
+    }
+    var GIF_CHIPS = ['golazo', 'mate', 'argentina', 'jaja', 'love', 'yay', 'no way', 'hungry', 'tired', 'dale', 'shalom', 'party'];
+    /** mode: 'chat' = שולחים, 'pin' = בוחרים גיפים לרגע מסוים (key) */
+    function openGifPicker(mode, key, q) {
+      gifPick.mode = mode; gifPick.key = key || ''; gifPick.q = q != null ? q : (mode === 'pin' ? momentTag(key) : '');
+      renderGifPicker();
+      openOv('gifOverlay');
+      runGifSearch();
+    }
+    function runGifSearch() {
+      gifPick.loading = true; renderGifGrid();
+      giphySearch(gifPick.q).then(function (items) { gifPick.items = items; gifPick.loading = false; renderGifGrid(); })
+        .catch(function (e) { gifPick.items = []; gifPick.loading = false; $('gifGrid').innerHTML = '<div class="empty" style="padding:14px">' + esc(errMsg(e)) + '</div>'; });
+    }
+    function renderGifPicker() {
+      var title = gifPick.mode === 'pin' ? _t('גיפים ל: ') + momentLabel(gifPick.key) : _t('שליחת GIF 🎞️');
+      $('gifSheet').innerHTML = '<div class="sheet-head"><button type="button" data-close>' + esc(_t('סגירה')) + '</button><div class="t">' + esc(title) + '</div><span style="min-width:56px"></span></div>' +
+        '<div class="search"><span>🔍</span><input id="gifQ" type="search" placeholder="' + esc(_t('חיפוש GIF (באנגלית עובד הכי טוב)')) + '" value="' + esc(gifPick.q) + '" enterkeyhint="search"></div>' +
+        '<div class="chips gif-chips">' + GIF_CHIPS.map(function (c) { return '<button type="button" class="chip" data-gq="' + c + '">' + c + '</button>'; }).join('') + '</div>' +
+        (gifPick.mode === 'pin' ? '<div class="hint">' + esc(_t('לחיצה מסמנת ⭐. ברגע הזה יופיע אחד מהמסומנים, בהגרלה. בלי סימונים: גיף אקראי לפי מילת החיפוש.')) + '</div>' : '') +
+        '<div class="gif-grid" id="gifGrid"></div><div class="giphy-note">Powered by GIPHY</div>';
+    }
+    function renderGifGrid() {
+      var g = $('gifGrid');
+      if (!g) return;
+      if (gifPick.loading) { g.innerHTML = '<div class="empty" style="padding:14px">⏳</div>'; return; }
+      var pins = gifPick.mode === 'pin' ? (momentPrefs(gifPick.key).pins || []) : [];
+      var pinned = {}; pins.forEach(function (p) { pinned[p.id] = 1; });
+      g.innerHTML = gifPick.items.length ? gifPick.items.map(function (x) {
+        return '<button type="button" class="gcell' + (pinned[x.id] ? ' on' : '') + '" data-gif="' + esc(x.id) + '"><img src="' + esc(x.thumb || x.url) + '" alt="" loading="lazy">' + (pinned[x.id] ? '<i>⭐</i>' : '') + '</button>';
+      }).join('') : '<div class="empty" style="padding:14px">' + esc(_t('לא מצאתי 🤷')) + '</div>';
+    }
+    function gifPickerClick(ev) {
+      var c;
+      if ((c = ev.target.closest('[data-gq]'))) { gifPick.q = c.getAttribute('data-gq'); $('gifQ').value = gifPick.q; if (gifPick.mode === 'pin') setMomentTag(gifPick.key, gifPick.q); runGifSearch(); return; }
+      if ((c = ev.target.closest('[data-gif]'))) {
+        var id = c.getAttribute('data-gif'), it = null;
+        gifPick.items.forEach(function (x) { if (x.id === id) it = x; });
+        if (!it) return;
+        if (gifPick.mode === 'chat') { closeOv('gifOverlay'); chatSend('', it.url); return; }
+        var pr = momentPrefs(gifPick.key);
+        var pins = (pr.pins || []).filter(function (p) { return p.id !== id; });
+        if (pins.length === (pr.pins || []).length) pins.push({ id: it.id, url: it.url });
+        saveMomentPrefs(gifPick.key, { pins: pins.slice(-12) });
+        renderGifGrid();
+      }
+    }
+    /* ---------- העדפות גיפים לכל רגע ---------- */
+    var MOMENTS = [['shop', '🥳', 'כל הקניות נקנו', 'golazo'], ['tasks', '🎉', 'כל המשימות בוצעו', 'celebration'], ['settle', '🤝', 'חוב נסגר', 'high five'],
+      ['meet', '💌', 'פגישה נקבעה', 'see you soon'], ['income', '🤑', 'הכנסה נכנסה', 'make it rain'], ['word', '🧉', 'מילה של היום', 'mate argentina']];
+    function momentByEmoji(e) { for (var i = 0; i < MOMENTS.length; i++) if (MOMENTS[i][1] === e) return MOMENTS[i][0]; return ''; }
+    function momentDef(k) { for (var i = 0; i < MOMENTS.length; i++) if (MOMENTS[i][0] === k) return MOMENTS[i]; return null; }
+    function momentLabel(k) { var d = momentDef(k); return d ? d[1] + ' ' + _t(d[2]) : k; }
+    function momentPrefs(k) { var g = (state.settings && state.settings.gifs) || {}; return g[k] || {}; }
+    function momentTag(k) { var p = momentPrefs(k), d = momentDef(k); return p.tag || (d ? d[3] : 'celebration'); }
+    var gifSaveT = null;
+    function saveMomentPrefs(k, patch) {
+      state.settings.gifs = state.settings.gifs || {};
+      state.settings.gifs[k] = Object.assign({}, state.settings.gifs[k] || {}, patch);
+      clearTimeout(gifSaveT);
+      gifSaveT = setTimeout(function () { api('apiSaveAppSettings', [{ gifs: state.settings.gifs }]).catch(function () { toast(_t('לא נשמר')); }); }, 500);
+    }
+    function setMomentTag(k, tag) { saveMomentPrefs(k, { tag: tag }); }
+    /** מה להראות ברגע הזה: גיף מסומן (בהגרלה), או חיפוש אקראי לפי המילה. null = לא להראות גיף */
+    function momentGif(e) {
+      var k = momentByEmoji(e);
+      if (!k) return null;
+      var p = momentPrefs(k);
+      if (p.off) return null;
+      if (p.pins && p.pins.length) return { url: p.pins[Math.floor(Math.random() * p.pins.length)].url };
+      return { tag: momentTag(k) };
+    }
+    function gifPrefsHtml() {
+      return '<div class="gif-prefs">' + MOMENTS.map(function (m) {
+        var p = momentPrefs(m[0]);
+        return '<div class="gp-row"><div class="gp-top"><b>' + m[1] + ' ' + esc(_t(m[2])) + '</b>' +
+          '<label class="sw small"><input type="checkbox" data-gpoff="' + m[0] + '"' + (p.off ? '' : ' checked') + '><span></span></label></div>' +
+          '<div class="gp-mid"><input class="inp" data-gptag="' + m[0] + '" value="' + esc(momentTag(m[0])) + '" dir="ltr">' +
+          '<button type="button" class="chip" data-gppick="' + m[0] + '">⭐ ' + esc(_t('בחירה')) + (p.pins && p.pins.length ? ' (' + p.pins.length + ')' : '') + '</button></div>' +
+          (p.pins && p.pins.length ? '<div class="gp-pins">' + p.pins.map(function (x) { return '<img src="' + esc(x.url) + '" alt="" loading="lazy">'; }).join('') + '</div>' : '') + '</div>';
+      }).join('') + '</div>';
+    }
     /* ================= ייבוא מהבנק / האשראי ================= */
     function loadXlsx() {
       return new Promise(function (resolve, reject) {
@@ -3119,17 +3702,21 @@
     }
     function bankGo() {
       var b = state.bank;
-      var rows = b.txs.filter(function (t) { return t.dest && t.dest !== 'skip'; }).map(function (t) {
+      var all = b.txs.filter(function (t) { return t.dest && t.dest !== 'skip'; }).map(function (t) {
         return { date: t.date, amount: t.amount, currency: t.currency, description: t.description, category: t.category, dest: t.dest };
       });
-      if (!rows.length) return;
+      if (!all.length) return;
+      var rows = all.filter(function (r) { return r.dest !== 'personal'; });
+      var pers = all.filter(function (r) { return r.dest === 'personal'; });
       var mem = bankMemory();
       b.txs.forEach(function (t) { if (t.dest && t.description && !t.dup && !t.credit) mem[t.description.toLowerCase()] = { dest: t.dest, cat: t.category }; });
       var keys = Object.keys(mem); if (keys.length > 400) keys.slice(0, keys.length - 400).forEach(function (k) { delete mem[k]; });
       store.set('bankmem', JSON.stringify(mem));
       $('bankGo').disabled = true; $('bankGo').textContent = _t('מייבא…');
-      api('apiImportBank', [rows]).then(function (res) {
+      (rows.length ? api('apiImportBank', [rows]) : Promise.resolve({ ok: true, shared: 0, dup: 0 })).then(function (res) {
         if (!res || !res.ok) throw new Error((res && res.error) || _t('הייבוא נכשל'));
+        return (pers.length ? personalAddMany(pers) : Promise.resolve(0)).then(function (np) { res.personal = np; return res; });
+      }).then(function (res) {
         closeOv('impOverlay');
         toast('📥 ' + (res.shared || 0) + _t(' לחשבון המשותף · ') + (res.personal || 0) + _t(' אישיות') + (res.dup ? ' · ' + res.dup + _t(' כפולות דולגו') : ''));
         state.bank = null;
@@ -3376,14 +3963,73 @@
       var cur = '';
       try { cur = localStorage.getItem('mita.icon') || 'sunny'; } catch (e) { cur = 'sunny'; }
       return _t('<div class="flabel" style="margin-top:22px">🎨 האייקון של האפליקציה</div><div class="icons">') +
-        ICONS.map(function (ic) { return '<button type="button" class="icopt' + (cur === ic[0] ? ' on' : '') + '" data-icon="' + ic[0] + '"><img src="icon-' + ic[0] + '-180.png" alt="' + ic[1] + '"></button>'; }).join('') + '</div>' +
+        ICONS.map(function (ic) { return '<button type="button" class="icopt' + (cur === ic[0] ? ' on' : '') + '" data-icon="' + ic[0] + '"><img src="icon-' + ic[0] + '-180.png" alt="' + ic[1] + '"></button>'; }).join('') +
+        '<button type="button" class="icopt' + (cur === 'custom' ? ' on' : '') + '" data-icongen>' + (customIcon() ? '<img src="' + customIcon() + '" alt="">' : '<span class="icnew">✨<small>' + esc(_t('משלי')) + '</small></span>') + '</button></div>' +
         _t('<div class="hint">באייפון: אחרי שבוחרים, מוחקים את האייקון ממסך הבית ומוסיפים שוב מספארי (שיתוף ← הוספה למסך הבית). אייפון לא מחליף אייקון לבד.</div>');
+    }
+    function customIcon() { try { return localStorage.getItem('mita.iconData') || ''; } catch (e) { return ''; } }
+    /* ---------- מחולל אייקונים: אימוג׳י + רקע + צורה, מצויר על canvas ---------- */
+    var ICON_BGS = [['#FBC420', '#F28E5D'], ['#9D2E37', '#6D262E'], ['#309DBA', '#66C4A9'], ['#ECDBD4', '#F28E5D'], ['#66C4A9', '#FBC420'], ['#6D262E', '#F28E5D'], ['#74ACDF', '#FFFFFF'], ['#1f1f1f', '#3a3a3a']];
+    var gen = null;
+    function drawIcon(size) {
+      var cv = document.createElement('canvas'); cv.width = cv.height = size;
+      var x = cv.getContext('2d'), b = ICON_BGS[gen.bg];
+      var gr = x.createLinearGradient(0, 0, size, size); gr.addColorStop(0, b[0]); gr.addColorStop(1, b[1]);
+      x.fillStyle = gr; x.fillRect(0, 0, size, size);
+      if (gen.flag) { // פסי דגל ארגנטינה עדינים
+        x.globalAlpha = .25; x.fillStyle = '#74ACDF'; x.fillRect(0, 0, size, size / 3); x.fillRect(0, size * 2 / 3, size, size / 3); x.globalAlpha = 1;
+      }
+      x.fillStyle = 'rgba(255,255,255,.22)'; x.beginPath(); x.arc(size * .5, size * .52, size * .36, 0, Math.PI * 2); x.fill();
+      x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#000';
+      x.font = Math.round(size * .52) + 'px "Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif';
+      x.fillText(gen.emoji || '🧉', size * .5, size * .55);
+      if (gen.badge) { x.font = Math.round(size * .24) + 'px "Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif'; x.fillText(gen.badge, size * .78, size * .24); }
+      return cv.toDataURL('image/png');
+    }
+    function openIconGen() {
+      gen = gen || { emoji: '🧉', badge: '', bg: 0, flag: false };
+      var emos = ['🧉', '☕️', '💸', '🪙', '🐷', '🏡', '💛', '🥟', '🍷', '⚽', '🌞', '🐮', '🦙', '🍕', '🧺', '🤝'];
+      var badges = ['', '✨', '❤️', '🇦🇷', '🇮🇱', '⭐', '💰'];
+      $('persSheet').innerHTML = '<div class="sheet-head"><button type="button" data-close>' + esc(_t('ביטול')) + '</button><div class="t">' + esc(_t('מחולל אייקונים ✨')) + '</div>' +
+        '<button type="button" class="save" id="gSave">' + esc(_t('שמירה')) + '</button></div>' +
+        '<div class="gprev"><img id="gImg" alt=""></div>' +
+        '<div class="flabel">' + esc(_t('אימוג׳י')) + '</div><div class="chips gemo">' + emos.map(function (e) { return '<button type="button" class="chip' + (gen.emoji === e ? ' on' : '') + '" data-ge="' + e + '">' + e + '</button>'; }).join('') +
+        '<input class="inp gin" id="gCustom" maxlength="8" placeholder="' + esc(_t('או כל אימוג׳י')) + '"></div>' +
+        '<div class="flabel">' + esc(_t('קישוט')) + '</div><div class="chips gemo">' + badges.map(function (e) { return '<button type="button" class="chip' + (gen.badge === e ? ' on' : '') + '" data-gb="' + e + '">' + (e || '∅') + '</button>'; }).join('') + '</div>' +
+        '<div class="flabel">' + esc(_t('רקע')) + '</div><div class="gbgs">' + ICON_BGS.map(function (b, i) { return '<button type="button" class="gbg' + (gen.bg === i ? ' on' : '') + '" data-gbg="' + i + '" style="background:linear-gradient(135deg,' + b[0] + ',' + b[1] + ')"></button>'; }).join('') + '</div>' +
+        '<label class="toggle-row"><div><div class="tl2">🇦🇷 ' + esc(_t('פסים של ארגנטינה')) + '</div></div><span class="sw"><input type="checkbox" id="gFlag"' + (gen.flag ? ' checked' : '') + '><span></span></span></label>' +
+        '<button type="button" class="btn-ghost" id="gDl">' + esc(_t('⬇️ הורדה כתמונה')) + '</button>' +
+        '<div class="hint">' + esc(_t('באייפון: אחרי השמירה מוחקים את האייקון ממסך הבית ומוסיפים שוב מספארי.')) + '</div>';
+      var redraw = function () { $('gImg').src = drawIcon(360); };
+      redraw();
+      openOv('persOverlay');
+      var sh = $('persSheet');
+      sh.onclick = function (ev) {
+        var c;
+        if ((c = ev.target.closest('[data-ge]'))) { gen.emoji = c.getAttribute('data-ge'); openIconGen(); return; }
+        if ((c = ev.target.closest('[data-gb]'))) { gen.badge = c.getAttribute('data-gb'); openIconGen(); return; }
+        if ((c = ev.target.closest('[data-gbg]'))) { gen.bg = +c.getAttribute('data-gbg'); openIconGen(); return; }
+        if (ev.target.closest('#gDl')) { var a = document.createElement('a'); a.href = drawIcon(1024); a.download = 'mita-icon.png'; document.body.appendChild(a); a.click(); a.remove(); return; }
+        if (ev.target.closest('#gSave')) {
+          var url = drawIcon(180);
+          try { localStorage.setItem('mita.iconData', url); localStorage.setItem('mita.icon', 'custom'); } catch (e) {}
+          if ($('appleIcon')) $('appleIcon').href = url;
+          if ($('favIcon')) $('favIcon').href = url;
+          closeOv('persOverlay'); renderSettings(); celebrate('🎨', _t('האייקון שלך מוכן'));
+        }
+      };
+      sh.oninput = function (ev) { if (ev.target.id === 'gCustom' && ev.target.value.trim()) { gen.emoji = ev.target.value.trim(); redraw(); } };
+      sh.onchange = function (ev) { if (ev.target.id === 'gFlag') { gen.flag = ev.target.checked; redraw(); } };
     }
     function friendsSection() {
       var fr = state.settings.friends || [];
       return _t('<div class="flabel" style="margin-top:22px">👯 החברים שלנו</div>') +
         (fr.length ? '<div class="chips">' + fr.map(function (f) { return '<span class="chip fchip">' + esc((f.emoji || '🙂') + ' ' + f.name) + ' <small class="muted" dir="ltr">' + esc(f.email) + '</small><i data-frdel="' + esc(f.email) + '">✕</i></span>'; }).join('') + '</div>'
           : _t('<div class="hint">מוסיפים חברים מתוך טופס הפגישה, והם נשמרים כאן לשניכם</div>')) +
+        _t('<div class="flabel" style="margin-top:18px">🎞️ גיפים מ-GIPHY (לא חובה)</div>') +
+        '<div class="friend-add" style="grid-template-columns:1fr 70px"><input class="inp" id="giphyKey" dir="ltr" placeholder="GIPHY API key" value="' + esc(state.settings.giphyKey || '') + '"><button type="button" data-sact="saveGiphy" style="font-size:14px">' + esc(_t('שמירה')) + '</button></div>' +
+        _t('<div class="hint">עם מפתח, ברגעים החגיגיים יופיע גיף אמיתי (Golazo, מאטה…). מפתח חינמי: developers.giphy.com ← Create an API Key ← API. בלי מפתח נשארים האימוג׳ים הזזים.</div>') +
+        (state.settings.giphyKey ? _t('<div class="flabel" style="margin-top:14px">🎞️ איזה גיף בכל רגע</div><div class="hint">מילת חיפוש לכל רגע (באנגלית עובד הכי טוב), או ⭐ בחירה של גיפים קבועים. משותף לשניכם.</div>') + gifPrefsHtml() : '') +
         _t('<label class="toggle-row"><div><div class="tl2">🎬 אנימציות</div><div class="td">אימוג׳ים זזים ברגעים חגיגיים</div></div><span class="sw"><input type="checkbox" id="animSw"') + (store.get('noanim') === '1' ? '' : ' checked') + '><span></span></span></label>' +
         '<div class="hint" style="font-size:11.5px">Animated emoji: Google Noto Emoji, CC BY 4.0</div>';
     }
@@ -3544,6 +4190,12 @@
           if (r && r.ok) toast(_t('נשלח! אמור להגיע תוך כמה שניות 📲'));
           else toast(r && r.error === 'no-subscription' ? _t('הטלפון עוד לא רשום להתראות. לוחצים קודם "הפעלת התראות"') : errMsg({ message: (r && r.error) || 'השליחה נכשלה' }));
         }).catch(function (e) { toast(errMsg(e)); });
+      } else if (act === 'saveGiphy') {
+        var gk = $('giphyKey').value.trim();
+        api('apiSaveAppSettings', [{ giphyKey: gk }]).then(function (res) {
+          if (res && res.settings) state.settings = res.settings; else state.settings.giphyKey = gk;
+          if (gk) celebrate('🥳', _t('¡Golazo! הגיפים מחוברים')); else toast(_t('נשמר'));
+        }).catch(function (e) { toast(errMsg(e, _t('לא נשמר'))); });
       } else if (act === 'logout') {
         closeOv('settingsOverlay');
         logout();
@@ -3798,18 +4450,18 @@
       var payload = { id: x.id, kind: 'inc', amount: amount, currency: $('iCur').value, category: x.category, description: $('iDesc').value.trim(),
         date: $('iDate').value || todayISO(), note: '', repeat: $('iRep') && $('iRep').checked ? 'monthly' : '' };
       var btn = $('iSave'); btn.disabled = true;
-      api('apiSavePersonal', [payload]).then(function (res) {
+      personalSave(payload).then(function (res) {
         btn.disabled = false;
         if (!res || !res.ok) throw new Error((res && res.error) || _t('שמירה נכשלה'));
-        closeOv('persOverlay'); celebrate('🤑', _t('נשמר 💰')); burst(['💰', '✨', '🪙'], null, null, 6); load();
+        closeOv('persOverlay'); celebrate('🤑', _t('נשמר 💰')); burst(['💰', '✨', '🪙'], null, null, 6);
       }).catch(function (e) { btn.disabled = false; $('iErr').textContent = _t('לא הצלחתי לשמור: ') + errMsg(e); });
     }
     function delPersonal(x) {
       confirmBox(x.repeat === 'monthly' ? _t('למחוק? זה גם יעצור את החזרה החודשית (מה שכבר נכנס בחודשים קודמים נשאר).') : _t('למחוק?'), [{ key: 'yes', label: _t('🗑️ מחיקה') }]).then(function (k) {
         if (!k) return;
-        api('apiDeletePersonal', [x.id]).then(function (res) {
+        personalDelete(x.id).then(function (res) {
           if (!res || !res.ok) throw new Error((res && res.error) || _t('שגיאה'));
-          closeOv('persOverlay'); closeOv('addOverlay'); toast(_t('נמחק')); load();
+          closeOv('persOverlay'); closeOv('addOverlay'); toast(_t('נמחק'));
         }).catch(function (e) { toast(_t('המחיקה נכשלה: ') + errMsg(e)); });
       });
     }
@@ -3833,7 +4485,7 @@
         var ins = $('persSheet').querySelectorAll('[data-bcat]');
         for (var i = 0; i < ins.length; i++) vals[ins[i].getAttribute('data-bcat')] = num(ins[i].value);
         var t = num($('bTotal').value);
-        var call = me ? api('apiSavePersonalBudget', [{ total: t, cats: vals }]).then(function (res) { state.pbudget = res.pbudget; return res; })
+        var call = me ? personalBudgetSave({ total: t, cats: vals })
           : api('apiSaveAppSettings', [{ totalBudget: t, cats: cats().map(function (c) { return Object.assign({}, c, { budget: vals[c.name] || 0 }); }) }]).then(function (res) { if (res && res.settings) state.settings = res.settings; return res; });
         call.then(function (res) {
           if (!res || res.ok === false) throw new Error((res && res.error) || _t('שמירה נכשלה'));
@@ -3886,6 +4538,10 @@
       if ((c = t.closest('[data-tf]'))) { state.taskFilter = c.getAttribute('data-tf'); store.set('tf', state.taskFilter); renderTasks(); return; }
       if ((c = t.closest('[data-clear]'))) { clearDone(c.getAttribute('data-clear')); return; }
       if (t.closest('[data-import]')) { importShared(); return; }
+      if (t.closest('[data-reauth]')) { startLogin(false); return; }
+      if ((c = t.closest('[data-gppick]'))) { openGifPicker('pin', c.getAttribute('data-gppick')); return; }
+      if ((c = t.closest('[data-msg]')) && !t.closest('a')) { msgMenu(c.getAttribute('data-msg')); return; }
+      if (t.closest('[data-unreply]')) { setReply(null); return; }
       if ((c = t.closest('[data-frdel]'))) {
         ev.stopPropagation();
         var fe = c.getAttribute('data-frdel');
@@ -3897,6 +4553,7 @@
         return;
       }
       if ((c = t.closest('[data-fr]'))) { var em = c.getAttribute('data-fr'); state.meetGuests = state.meetGuests || {}; state.meetGuests[em] = !state.meetGuests[em]; renderMeetFriends(); return; }
+      if (t.closest('[data-icongen]')) { if (customIcon() && localStorage.getItem('mita.icon') !== 'custom') { try { localStorage.setItem('mita.icon', 'custom'); } catch (e) {} $('appleIcon').href = customIcon(); $('favIcon').href = customIcon(); renderSettings(); } openIconGen(); return; }
       if ((c = t.closest('[data-icon]'))) {
         var ic = c.getAttribute('data-icon');
         try { localStorage.setItem('mita.icon', ic); } catch (e) {}
@@ -3905,7 +4562,7 @@
         renderSettings(); toast(_t('נבחר 🎨'));
         return;
       }
-      if (t.closest('[data-word]')) { celebrate(LANG === 'es' ? '🇮🇱' : '🧉', LANG === 'es' ? _t('¡Una palabra nueva por día!') : _t('מילה חדשה בכל יום 🇦🇷')); return; }
+      if (t.closest('[data-word]')) { celebrate('🧉', LANG === 'es' ? _t('¡Una palabra nueva por día!') : _t('מילה חדשה בכל יום 🇦🇷')); return; }
       if (t.closest('[data-bankimp]')) { var bf = $('bankFile'); bf.value = ''; bf.click(); return; }
       if ((c = t.closest('[data-pers]'))) { openPersonal(c.getAttribute('data-pers')); return; }
       if ((c = t.closest('[data-sumscope]'))) { state.sumScope = c.getAttribute('data-sumscope'); store.set('sumscope', state.sumScope); renderSummary(); return; }
@@ -3922,7 +4579,9 @@
       if (open) closeOv('fabOverlay'); else { openOv('fabOverlay'); $('fab').classList.add('open'); }
     };
     $('menuBtn').onclick = function () { openSettings(); };
-    $('homeAvatar').onclick = function () { openSettings('us'); };
+    $('homeAvatar').onclick = function () { setView('me'); };
+    $('meMPrev').onclick = function () { var ms = meMonths(), i = ms.indexOf(state.meMonth); if (ms[i + 1]) { state.meMonth = ms[i + 1]; renderMe(); } };
+    $('meMNext').onclick = function () { var ms = meMonths(), i = ms.indexOf(state.meMonth); if (i > 0) { state.meMonth = ms[i - 1]; renderMe(); } };
     $('who').onclick = function (ev) {
       var b = ev.target.closest('button');
       if (!b) return;
@@ -3952,6 +4611,31 @@
     $('receiptBtn').onclick = function () { $('receiptFile').click(); };
     $('receiptFile').onchange = function (ev) { pickReceipt(ev.target.files && ev.target.files[0]); };
     $('mFriendAdd').onclick = addFriend;
+    $('gifSheet').addEventListener('click', gifPickerClick);
+    $('gifSheet').addEventListener('keydown', function (ev) { if (ev.target.id === 'gifQ' && ev.key === 'Enter') { ev.preventDefault(); gifPick.q = ev.target.value.trim(); if (gifPick.mode === 'pin' && gifPick.q) setMomentTag(gifPick.key, gifPick.q); runGifSearch(); } });
+    var gifQT = null;
+    $('gifSheet').addEventListener('input', function (ev) { if (ev.target.id !== 'gifQ') return; clearTimeout(gifQT); gifQT = setTimeout(function () { gifPick.q = ev.target.value.trim(); runGifSearch(); }, 450); });
+    $('chatSend').onclick = function () { var i = $('chatInput'); chatSend(i.value, ''); i.value = ''; i.style.height = ''; i.focus(); };
+    $('chatInput').addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && !ev.shiftKey && !('ontouchstart' in window)) { ev.preventDefault(); $('chatSend').click(); } });
+    $('chatInput').addEventListener('input', function () { this.style.height = ''; this.style.height = Math.min(120, this.scrollHeight) + 'px'; });
+    $('chatGif').onclick = function () { if (!giphyKey()) { toast(_t('צריך מפתח GIPHY בהגדרות')); return; } openGifPicker('chat', '', ''); };
+    document.addEventListener('change', function (ev) {
+      var t = ev.target;
+      if (t.getAttribute && t.getAttribute('data-gpoff')) saveMomentPrefs(t.getAttribute('data-gpoff'), { off: !t.checked });
+      if (t.getAttribute && t.getAttribute('data-gptag')) saveMomentPrefs(t.getAttribute('data-gptag'), { tag: t.value.trim() });
+    });
+    // תגים בפוש/בכותרת: בודקים הודעות חדשות כל דקה כשהאפליקציה פתוחה
+    setInterval(function () {
+      if (document.hidden || state.view === 'chat' || !state.identified || !tokenValid(60000)) return;
+      api('apiChatList', [state.chatInfo && state.chatInfo.lastTs ? state.chatInfo.lastTs : Date.now() - 60000]).then(function (r) {
+        if (!r || !r.ok) return;
+        var fresh = r.msgs.filter(function (m) { return m.by !== state.me && m.ts > ((r.seen || {})[state.me] || 0); });
+        if (!fresh.length) return;
+        var last = r.msgs[r.msgs.length - 1];
+        state.chatInfo = { unread: ((state.chatInfo && state.chatInfo.unread) || 0) + fresh.length, lastTs: last.ts, last: { by: last.by, kind: last.kind, text: last.text } };
+        renderChatBadge(); if (state.view === 'home') renderHeroCards();
+      }).catch(function () {});
+    }, 60000);
     $('mFriendEmail').onkeydown = function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); addFriend(); } };
     document.addEventListener('change', function (ev) { if (ev.target && ev.target.id === 'animSw') { store.set('noanim', ev.target.checked ? '' : '1'); renderView(); } });
     $('bankFile').onchange = function () { importBankFile(this.files && this.files[0]); };
@@ -3962,6 +4646,9 @@
       var i = +sel.getAttribute('data-tcat');
       state.bank.txs.forEach(function (t) { if (t.i === i) t.category = sel.value; });
     });
+    $('pasteBtn').onclick = pasteToExpense;
+    $('delPersBtn').onclick = function () { if (state.draft && state.draft.editRow) delPersonal(state.draft.editRow); };
+    $('addSheet').addEventListener('paste', onExpensePaste);
     $('shotBtn').onclick = function () { $('shotFile').click(); };
     $('shotFile').onchange = function (ev) { pickReceipt(ev.target.files && ev.target.files[0], true); };
     $('scopeSeg').onclick = function (ev) { var b = ev.target.closest('[data-s]'); if (b) setScope(b.getAttribute('data-s')); };
