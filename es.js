@@ -637,5 +637,11 @@ window.MITA_ES = {
 "📗 היומן של ": "📗 Calendario de ",
 "<div class=\"hint\" style=\"margin-top:10px\">✅ = מוצג באפליקציה כפגישה משותפת. אם אירוע שלכם לא מסומן, תצלם לי את המסך הזה.</div>": "<div class=\"hint\" style=\"margin-top:10px\">✅ = se muestra en la app como juntada compartida.</div>",
 "<button type=\"button\" class=\"chip\" data-calreload style=\"margin-top:8px\">🔄 לטעון שוב את היומנים</button></div>": "<button type=\"button\" class=\"chip\" data-calreload style=\"margin-top:8px\">🔄 Recargar calendarios</button></div>",
-"טוען יומנים…": "Cargando calendarios…"
+"טוען יומנים…": "Cargando calendarios…",
+"🏪 כל החנויות": "🏪 Todos los negocios",
+"✨ הכול": "✨ Todo",
+"<div class=\"empty\" style=\"padding:14px\">אין כאן כלום לקנות 👌</div>": "<div class=\"empty\" style=\"padding:14px\">Nada para comprar acá 👌</div>",
+"🧾 הוצאות": "🧾 Gastos",
+"📊 סיכום": "📊 Resumen",
+"משימות": "Tareas"
 };
