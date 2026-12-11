@@ -1343,31 +1343,80 @@
         (mine && !m.fromCal ? '<button type="button" class="link" data-mdel="' + esc(m.id) + _t('" aria-label="ביטול">🗑️</button>') : '') + '</div>';
     }
     /** פגישות מהגיליון + אירועים מהיומן שלך ששניכם בהם (בלי כפילויות) */
+    function busyRowHtml(b) {
+      return '<div class="row" style="cursor:default"><span class="ico" style="background:var(--cream,#ECDBD4);font-size:22px">' + b.emoji + '</span>' +
+        '<span class="main"><span class="title">' + esc(nameOf(other(state.me)) + ' ' + _t('עסוק')) + '</span><span class="sub">' +
+        esc(b.startTime + (b.endTime ? '–' + b.endTime : '')) + '</span></span></div>';
+    }
     function allMeetings() {
       var seen = {};
       state.meetings.forEach(function (m) { if (m.eventId) seen[m.eventId] = 1; });
       return state.meetings.concat((state.calMeetings || []).filter(function (c) { return !seen[c.eventId]; }));
     }
+    /** אירועים משותפים: מהיומן שלי + מהיומן של השותף (יש לנו גישה הדדית). טווח: 60 יום אחורה, 90 קדימה */
     function loadCalendarShared() {
+      var me = String(state.emails[state.me] || state.activeEmail || '').toLowerCase();
       var partner = String(state.emails[other(state.me)] || '').toLowerCase();
       if (!partner || !tokenValid()) return Promise.resolve();
-      var now = new Date(), to = new Date(now.getTime() + 30 * 86400000);
-      return gcal('GET', '/calendars/primary/events?' + qs({ timeMin: new Date(now.getFullYear(), now.getMonth(), now.getDate()).toISOString(),
-        timeMax: to.toISOString(), singleEvents: 'true', orderBy: 'startTime', maxResults: '100' }), null).then(function (res) {
-        var hhmm = function (s) { return String(s || '').slice(11, 16); };
-        state.calMeetings = (res.items || []).filter(function (ev) {
-          if (ev.status === 'cancelled') return false;
-          var org = String((ev.organizer && ev.organizer.email) || '').toLowerCase();
-          var withPartner = (ev.attendees || []).some(function (a) { return String(a.email || '').toLowerCase() === partner && a.responseStatus !== 'declined'; });
-          return withPartner || org === partner;
+      var now = new Date();
+      var from = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 60), to = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 90);
+      var list = function (cal) {
+        var items = [];
+        var page = function (tok) {
+          var q = { timeMin: from.toISOString(), timeMax: to.toISOString(), singleEvents: 'true', orderBy: 'startTime', maxResults: '250' };
+          if (tok) q.pageToken = tok;
+          return gcal('GET', '/calendars/' + encodeURIComponent(cal) + '/events?' + qs(q), null).then(function (res) {
+            items = items.concat(res.items || []);
+            return res.nextPageToken && items.length < 1500 ? page(res.nextPageToken) : items;
+          });
+        };
+        return page('').catch(function () { return []; });
+      };
+      var has = function (ev, email) {
+        if (String((ev.organizer && ev.organizer.email) || '').toLowerCase() === email) return true;
+        if (String((ev.creator && ev.creator.email) || '').toLowerCase() === email) return true;
+        return (ev.attendees || []).some(function (a) { return String(a.email || '').toLowerCase() === email && a.responseStatus !== 'declined'; });
+      };
+      var startOf = function (ev) { return ev.start ? (ev.start.date || new Date(ev.start.dateTime).toISOString()) : ''; };
+      var sig = function (ev) { return String(ev.summary || '').trim().toLowerCase() + '|' + startOf(ev); };
+      return Promise.all([list('primary'), list(partner)]).then(function (r) {
+        var mine = r[0].filter(function (ev) { return ev.status !== 'cancelled' && ev.start; });
+        var his = r[1].filter(function (ev) { return ev.status !== 'cancelled' && ev.start; });
+        var mineSig = {}, hisSig = {};
+        mine.forEach(function (ev) { mineSig[sig(ev)] = 1; });
+        his.forEach(function (ev) { hisSig[sig(ev)] = 1; });
+        var picked = [], seen = {};
+        var add = function (ev, owner) {
+          var k = ev.iCalUID || ev.id, s = sig(ev);
+          if (seen[k] || seen['s:' + s]) return;
+          seen[k] = 1; seen['s:' + s] = 1;
+          picked.push({ ev: ev, owner: owner });
+        };
+        // אצלי: הזמנה איתו, או אירוע זהה (שם + שעה) שקיים גם אצלו
+        mine.forEach(function (ev) { if (has(ev, partner) || (ev.summary && hisSig[sig(ev)])) add(ev, 'me'); });
+        // אצלו: הזמנה שכוללת אותי
+        his.forEach(function (ev) { if (me && has(ev, me)) add(ev, 'him'); });
+        // אצלו, בלי קשר אליי: מציגים רק "עסוק" בלי פרטים
+        var BUSY_EMO = ['🙈', '🐢', '🎧', '🦦', '🐝', '🚀', '🐙', '🦥', '🐧', '🍿'];
+        state.calBusy = his.filter(function (ev) {
+          var k = ev.iCalUID || ev.id;
+          return !seen[k] && !seen['s:' + sig(ev)] && !(me && has(ev, me)) && ev.start.dateTime && ev.transparency !== 'transparent';
         }).map(function (ev) {
-          var allDay = !!(ev.start && ev.start.date);
+          var st = new Date(ev.start.dateTime), en = ev.end && ev.end.dateTime ? new Date(ev.end.dateTime) : null;
+          var h = 0, id = String(ev.id || ''); for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+          return { date: isoOf(st), startTime: st.toTimeString().slice(0, 5), endTime: en ? en.toTimeString().slice(0, 5) : '', emoji: BUSY_EMO[h % BUSY_EMO.length] };
+        }).sort(function (a, b) { return (a.date + a.startTime).localeCompare(b.date + b.startTime); });
+        state.calMeetings = picked.map(function (x) {
+          var ev = x.ev;
+          var allDay = !!ev.start.date;
           var startIso = allDay ? ev.start.date : String(ev.start.dateTime || '');
           var d = allDay ? ev.start.date : isoOf(new Date(startIso));
           var st = allDay ? '' : String(new Date(startIso).toTimeString()).slice(0, 5);
-          var en = allDay ? '' : String(new Date(ev.end.dateTime).toTimeString()).slice(0, 5);
+          var en = allDay || !ev.end || !ev.end.dateTime ? '' : String(new Date(ev.end.dateTime).toTimeString()).slice(0, 5);
+          var org = String((ev.organizer && ev.organizer.email) || '').toLowerCase();
+          var by = org === partner ? other(state.me) : org === me ? state.me : (x.owner === 'me' ? state.me : other(state.me));
           return { id: 'cal_' + ev.id, eventId: ev.id, fromCal: true, title: ev.summary || _t('אירוע משותף'), date: d, startTime: st, endTime: en,
-            location: ev.location || '', createdBy: (ev.organizer && ev.organizer.self) ? state.me : other(state.me) };
+            location: ev.location || '', createdBy: by };
         });
         renderView();
       }).catch(function () {});
@@ -2395,10 +2444,12 @@
       var exp = sortExpenses(state.expenses.filter(function (e) { return e.date === iso; }));
       var meets = allMeetings().filter(function (m) { return m.date === iso; });
       var tasks = state.tasks.filter(function (t) { return t.kind === 'task' && t.due === iso; });
+      var busy = (state.calBusy || []).filter(function (b) { return b.date === iso; });
       var html = _t('<div class="grab"></div><div class="sheet-head"><button type="button" data-close>סגירה</button><div class="t">יום ') + DAY_NAMES[d.getDay()] + ', ' + esc(dayLabel(iso)) + '</div><span style="min-width:56px"></span></div>';
-      if (!exp.length && !meets.length && !tasks.length) html += _t('<div class="empty"><span class="big-emoji">🌤️</span>יום פנוי. מה נכניס בו?</div>');
+      if (!exp.length && !meets.length && !tasks.length && !busy.length) html += _t('<div class="empty"><span class="big-emoji">🌤️</span>יום פנוי. מה נכניס בו?</div>');
       if (exp.length) html += _t('<div class="month-h"><span>💸 הוצאות</span></div><div class="list">') + exp.map(rowHtml).join('') + '</div>';
       if (meets.length) html += _t('<div class="month-h"><span>📅 פגישות</span></div><div class="list">') + meets.map(meetRowHtml).join('') + '</div>';
+      if (busy.length) html += '<div class="month-h"><span>' + esc(_t('👀 מה עוד אצל') + ' ' + nameOf(other(state.me))) + '</span></div><div class="list">' + busy.map(busyRowHtml).join('') + '</div>';
       if (tasks.length) html += _t('<div class="month-h"><span>✅ משימות עד היום הזה</span></div>') + sortTasks(tasks).map(trowHtml).join('');
       html += '<div class="two"><button type="button" class="btn-primary" data-day-add="expense" data-iso="' + iso + _t('">💸 הוצאה</button>') +
         '<button type="button" class="btn-primary btn-yellow" data-day-add="meet" data-iso="' + iso + _t('">📅 פגישה</button></div>') +

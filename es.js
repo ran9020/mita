@@ -585,5 +585,7 @@ window.MITA_ES = {
 "📲 שלחו לי התראה לדוגמה": "📲 Mandame una notificación de prueba",
 "מסומן = מקבלים פוש. נשמר מיד.": "Marcado = te llega. Se guarda al toque.",
 "כיבוי ההתראות בטלפון הזה": "Apagar notificaciones en este celu",
-"OneSignal לא מוגדר עדיין": "OneSignal todavía no está configurado"
+"OneSignal לא מוגדר עדיין": "OneSignal todavía no está configurado",
+"עסוק": "está ocupado",
+"👀 מה עוד אצל": "👀 En la agenda de"
 };
