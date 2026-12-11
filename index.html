@@ -11,8 +11,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Mitá mitá">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="icon-180.png">
-  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" id="appleIcon" href="icon-180.png">
+  <link rel="icon" type="image/png" id="favIcon" href="favicon.png">
+  <script>try{var ic=localStorage.getItem('mita.icon');if(/^(sunny|burgundy|mate)$/.test(ic||'')){document.getElementById('appleIcon').href='icon-'+ic+'-180.png';document.getElementById('favIcon').href='icon-'+ic+'-192.png';}}catch(e){}</script>
   <script src="config.js"></script>
   <script src="es.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -225,6 +226,25 @@
     .imp-foot{position:sticky;bottom:-26px;background:var(--bg);padding:12px 0 8px;display:flex;gap:10px;align-items:center;justify-content:space-between}
     .imp-wide{display:none}
     @media (min-width:700px){.imp-row .ir2{flex-direction:row;align-items:center}.imp-row select{width:190px;flex:0 0 190px}.dest{flex:1}}
+    img.anim{display:inline-block;vertical-align:-0.18em;object-fit:contain}
+    #homeHello img.anim{width:1.05em;height:1.05em}
+    .word{display:inline-flex;gap:4px;align-items:center;margin-top:6px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.7);border:0;font:inherit;font-size:13px;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;text-align:start}
+    .word b{font-weight:700}
+    .celebrate{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;pointer-events:none;opacity:0}
+    .celebrate.on{animation:celeb 2.2s ease forwards}
+    .celebrate .big{width:150px;height:150px;font-size:110px;line-height:150px;text-align:center;filter:drop-shadow(0 14px 22px rgba(109,38,46,.3))}
+    .celebrate .ct{background:var(--maroon,#6D262E);color:#fff;padding:9px 18px;border-radius:999px;font-weight:700;font-size:16px;box-shadow:0 12px 26px -12px rgba(0,0,0,.5)}
+    @keyframes celeb{0%{opacity:0;transform:scale(.6)}12%{opacity:1;transform:scale(1.06)}20%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
+    .friend-add{display:grid;grid-template-columns:1fr 1.4fr 44px;gap:8px;margin-top:10px}
+    .friend-add .inp{margin:0}
+    .friend-add button{border:0;border-radius:14px;background:var(--burgundy);color:#fff;font-size:22px;cursor:pointer}
+    .fchip{display:inline-flex;align-items:center;gap:6px}
+    .fchip i{font-style:normal;font-size:11px;opacity:.55;padding:2px 4px;margin-inline-start:2px}
+    .fchip.on i{opacity:.8}
+    .icons{display:flex;gap:12px;margin-top:8px}
+    .icopt{border:0;padding:4px;border-radius:22px;background:none;cursor:pointer;box-shadow:inset 0 0 0 2px transparent}
+    .icopt img{width:70px;height:70px;border-radius:17px;display:block}
+    .icopt.on{box-shadow:inset 0 0 0 3px var(--burgundy)}
     .shop-filt{margin-top:10px;gap:8px}
     .shop-filt .chip{white-space:nowrap;flex:0 0 auto;scroll-snap-align:start;padding:8px 13px;font-size:13.5px}
     .shop-filt .chip small{opacity:.6;font-weight:700;margin-inline-start:2px}
@@ -623,6 +643,7 @@
         <div>
           <div class="hi" id="homeHi">מה קורה?</div>
           <h1 id="homeHello">היי</h1>
+          <button type="button" class="word" id="homeWord" data-word></button>
         </div>
         <button type="button" class="avatar" id="homeAvatar" aria-label="הגדרות">·</button>
       </div>
@@ -810,6 +831,7 @@
   <div class="overlay" id="settingsOverlay"><div class="sheet tall" id="settingsSheet"></div></div>
   <div class="overlay" id="settleOverlay"><div class="sheet" id="settleSheet"></div></div>
   <div class="overlay" id="impOverlay"><div class="sheet tall" id="impSheet"></div></div>
+  <div class="celebrate" id="celebrate" aria-hidden="true"></div>
   <div class="overlay" id="persOverlay"><div class="sheet" id="persSheet"></div></div>
   <div class="overlay" id="recOverlay"><div class="sheet" id="recSheet"></div></div>
 
@@ -829,6 +851,15 @@
     <div class="busy" id="busyOut"></div>
     <div class="field"><label>איפה (לא חובה)</label><input class="inp" id="mPlace" type="text" placeholder="בבית, בית קפה…" autocomplete="off"></div>
     <div class="field"><label>הערה (לא חובה)</label><input class="inp" id="mNote" type="text" autocomplete="off"></div>
+    <div class="field">
+      <label>👯 מי עוד מגיע? (לא חובה)</label>
+      <div class="chips" id="mFriends"></div>
+      <div class="friend-add">
+        <input class="inp" id="mFriendName" type="text" placeholder="שם" autocomplete="off">
+        <input class="inp" id="mFriendEmail" type="email" dir="ltr" placeholder="email@gmail.com" autocomplete="off">
+        <button type="button" id="mFriendAdd" aria-label="הוספת חבר">+</button>
+      </div>
+    </div>
     <div class="hint" id="mWho"></div>
     <div class="err" id="mErr"></div>
   </div></div>
@@ -1124,6 +1155,45 @@
     function errMsg(e, fallback) { return _t((e && e.message) || fallback || 'שגיאה'); }
 
     /** חגיגה קטנה: אימוג'ים שעפים מנקודה */
+    /* ---------- אימוג'ים מונפשים (Google Noto Animated Emoji, CC BY 4.0) ---------- */
+    function emojiCode(e) {
+      return Array.from(String(e || '')).map(function (c) { return c.codePointAt(0).toString(16); }).filter(function (c) { return c !== 'fe0f' && c !== '200d'; }).join('_');
+    }
+    /** תמונה מונפשת. אם אין גרסה מונפשת לאימוג'י הזה (או אין רשת), חוזרים לאימוג'י הרגיל */
+    function anim(e, size, cls) {
+      if (store.get('noanim') === '1') return '<span class="' + (cls || '') + '">' + e + '</span>';
+      return '<img class="anim ' + (cls || '') + '" alt="' + e + '" width="' + size + '" height="' + size + '" src="https://fonts.gstatic.com/s/e/notoemoji/latest/' + emojiCode(e) + '/512.webp" ' +
+        'onerror="var s=document.createElement(\'span\');s.className=this.className.replace(\'anim\',\'\');s.textContent=this.alt;this.replaceWith(s)">';
+    }
+    var celebT = null;
+    /** רגע של חגיגה: אימוג'י מונפש גדול באמצע המסך + משפט קצר */
+    function celebrate(e, text) {
+      var c = $('celebrate');
+      if (!c) return;
+      c.innerHTML = anim(e, 150, 'big') + (text ? '<div class="ct">' + esc(text) + '</div>' : '');
+      c.classList.remove('on'); void c.offsetWidth; c.classList.add('on');
+      clearTimeout(celebT);
+      celebT = setTimeout(function () { c.classList.remove('on'); }, 2200);
+    }
+    /* ---------- 🇦🇷 מילה של היום ---------- */
+    var AR_WORDS = [['Dale', 'יאללה / סבבה'], ['Bárbaro', 'מעולה'], ['Re copado', 'ממש מגניב'], ['Qué quilombo', 'איזה בלגן'], ['Mirá vos', 'תראה תראה'],
+      ['Posta', 'באמת, ברצינות'], ['Laburo', 'עבודה'], ['Chamuyo', 'חרטוט, סיפורים'], ['Fiaca', 'עצלות'], ['Al toque', 'מיד, על המקום'], ['Guita', 'כסף'],
+      ['Mango', 'כסף (גם פירות 😉)'], ['Morfar', 'לאכול'], ['Bondi', 'אוטובוס'], ['Birra', 'בירה'], ['Joya', 'מושלם'], ['Está al horno', 'הוא בצרות'],
+      ['Ser un crack', 'להיות תותח'], ['Tomar mate', 'לשתות מאטה 🧉'], ['Cebar', 'להכין מאטה למישהו'], ['Che', 'אחי / הי'], ['Pibe / Piba', 'בחור / בחורה'],
+      ['Me copa', 'אני אוהב את זה'], ['Hacer la vaquita', 'לעשות קופה משותפת 🐮'], ['Un toque', 'קצת'], ['Boliche', 'מועדון'],
+      ['Changas', 'עבודות קטנות'], ['Pucho', 'סיגריה'], ['Ni idea', 'אין לי מושג']];
+    var HE_WORDS = [['Sababa', 'סבבה', 'Joya / dale'], ['Yalla', 'יאללה', 'Dale, vamos'], ['Balagan', 'בלגן', 'Quilombo'], ['Achla', 'אחלה', 'Bárbaro'], ['Stam', 'סתם', 'Nada, era joda'],
+      ['Davka', 'דווקא', 'Justo / a propósito'], ['Tachles', 'תכל׳ס', 'En concreto'], ['Kapara', 'כפרה', 'Mi amor (cariñoso)'], ['Nu', 'נו', '¿Y? Dale'], ['Beseder', 'בסדר', 'Está bien'],
+      ['Chaval', 'חבל', 'Qué lástima'], ['Lehitraot', 'להתראות', 'Chau'], ['Toda raba', 'תודה רבה', 'Muchas gracias'], ['Ein baaya', 'אין בעיה', 'No hay drama'], ['Magniv', 'מגניב', 'Copado'],
+      ['Mamash', 'ממש', 're (re lindo)'], ['Chutzpa', 'חוצפה', 'Caradurez'], ['Shakshuka', 'שקשוקה', 'Huevos en salsa 🍳'], ['Hafsaka', 'הפסקה', 'Un break'],
+      ['Yofi', 'יופי', 'Genial'], ['Ma nishma', 'מה נשמע', '¿Qué onda?'], ['Ze lo meshane', 'זה לא משנה', 'Da igual'], ['Kol hakavod', 'כל הכבוד', '¡Bien ahí!'], ['Mesudar', 'מסודר', 'Joya, todo en orden']];
+    function wordOfDay() {
+      var d = new Date(), n = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000);
+      if (LANG === 'es') { var h = HE_WORDS[n % HE_WORDS.length]; return '🇮🇱 <b>' + esc(h[1]) + '</b> <span class="muted">(' + esc(h[0]) + ')</span> = ' + esc(h[2]); }
+      var a = AR_WORDS[n % AR_WORDS.length];
+      return '🇦🇷 <b dir="ltr">' + esc(a[0]) + '</b> = ' + esc(a[1]);
+    }
+
     function burst(emojis, x, y, count) {
       if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       x = x == null ? window.innerWidth / 2 : x;
@@ -1317,7 +1387,7 @@
       if (tod === 'evening') {
         return e('🌙', 'sun', '') + e('✨', 'twinkle', 'top:24px;right:14%;font-size:16px') + e('✨', 'twinkle', 'top:150px;left:20%;font-size:12px;animation-delay:-1s') +
           e('☁️', 'cloud', 'top:156px;right:24%;font-size:22px;opacity:.7') + hills +
-          e('🏡', 'tree', 'bottom:16px;right:12%;font-size:34px') + e('🌳', 'tree', 'bottom:12px;left:8%') + e('☕️', 'tree', 'bottom:10px;left:30%;font-size:20px');
+          e('🏡', 'tree', 'bottom:16px;right:12%;font-size:34px') + e('🌳', 'tree', 'bottom:12px;left:8%') + e('🧉', 'tree', 'bottom:10px;left:30%;font-size:22px');
       }
       return e('🌙', 'sun', '') + e('⭐', 'twinkle', 'top:22px;right:12%;font-size:14px') + e('⭐', 'twinkle', 'top:150px;left:14%;font-size:11px;animation-delay:-.8s') +
         e('✨', 'twinkle', 'top:70px;left:18%;font-size:12px;animation-delay:-1.6s') + e('⭐', 'twinkle', 'top:160px;right:30%;font-size:10px;animation-delay:-.4s') + hills +
@@ -1331,7 +1401,7 @@
       var hasExp = state.expenses.length > 0;
       var bal;
       if (!state.everLoaded) {
-        bal = _t('<div class="lbl">רגע, טוען…</div><div class="big">☕️</div>');
+        bal = _t('<div class="lbl">רגע, מכין מאטה…</div><div class="big">🧉</div>');
       } else if (!hasExp) {
         bal = _t('<div class="lbl">ברוכים הבאים ל-Mitá mitá</div><div class="big" style="font-size:30px">בואו נתחיל 👋</div>') +
           _t('<button type="button" class="btn" data-act="expense">+ הוצאה ראשונה</button>');
@@ -1398,7 +1468,8 @@
     /* ---------- שורות משימה ---------- */
     /** אימוג'י לפריטי קניות לפי מילות מפתח (הסדר חשוב: הספציפי קודם) */
     var SHOP_EMOJI = [
-      [/ריבת חלב|dulce de leche/i, '🍯'], [/גלידה|בן אנד|helado/i, '🍦'], [/שוקולד|choco/i, '🍫'], [/פרנוי|פרנה|fernet/i, '🥃'],
+      [/ריבת חלב|dulce de leche/i, '🍯'], [/יערבה|יירבה|ירבה|yerba|מאטה|mate\b/i, '🧉'], [/אלפחור|alfajor/i, '🍪'], [/אמפנד|empanada/i, '🥟'],
+      [/מלבק|malbec/i, '🍷'], [/אסאדו|asado|צ׳וריסו|choripán|chorizo/i, '🥩'], [/גלידה|בן אנד|helado/i, '🍦'], [/שוקולד|choco/i, '🍫'], [/פרנוי|פרנה|fernet/i, '🥃'],
       [/יין|vino/i, '🍷'], [/סודה|פפסי|גז|soda/i, '🫧'], [/קפה|café/i, '☕'], [/סויה|soja/i, '🫘'], [/חלב|leche/i, '🥛'], [/יוגורט|yogur/i, '🥛'],
       [/ביצ|huevo/i, '🥚'], [/חמאה|manteca/i, '🧈'], [/פרמזן|גבינ|queso/i, '🧀'], [/שמנת|crema/i, '🥛'], [/טופו|tofu/i, '🧊'],
       [/סלמון|טונה|דג|salm|atún/i, '🐟'], [/עוף|שניצל|pollo/i, '🍗'], [/בשר|טחון|סטייק|אנטריקוט|צלי|המבורגר|עגל|carne/i, '🥩'],
@@ -1482,11 +1553,24 @@
       var p = String(m.date || '').split('-');
       var mine = m.createdBy === state.me;
       var when = m.startTime ? (m.startTime + '–' + (m.endTime || '')) : _t('כל היום');
-      var meta = when + ' · ' + (mine ? _t('קבעת') : _t('קבע ') + nameOf(m.createdBy)) + (m.fromCal ? _t(' · מהיומן') : '') + (m.location ? ' · ' + m.location : '');
+      var meta = when + ' · ' + (mine ? _t('קבעת') : _t('קבע ') + nameOf(m.createdBy)) + (m.fromCal ? _t(' · מהיומן') : '') + (m.location ? ' · ' + m.location : '') + guestsLabel(m.guests);
       return '<div class="row" style="cursor:default"><span class="ico ' + TONES[(parseInt(p[2], 10) || 0) % 6] + '" style="flex-direction:column;gap:0;font-size:17px;font-weight:800;line-height:1.05">' +
         (parseInt(p[2], 10) || '') + '<small style="font-size:10.5px;font-weight:600">' + esc(MONTHS_SHORT[(parseInt(p[1], 10) || 1) - 1]) + '</small></span>' +
         '<span class="main"><span class="title">' + esc(m.title || _t('פגישה שלנו')) + '</span><span class="sub">' + esc(meta) + '</span></span>' +
         (mine && !m.fromCal ? '<button type="button" class="link" data-mdel="' + esc(m.id) + _t('" aria-label="ביטול">🗑️</button>') : '') + '</div>';
+    }
+    /** "👯 דנה, יוסי" מתוך רשימת אורחים (מהגיליון או מהיומן) */
+    function guestsLabel(g) {
+      if (!g) return '';
+      var fr = {};
+      (state.settings.friends || []).forEach(function (f) { fr[f.email] = f.name; });
+      var names = (Array.isArray(g) ? g : String(g).split(/,\s*/)).map(function (x) {
+        if (typeof x === 'object') return x.name || fr[x.email] || String(x.email || '').split('@')[0];
+        var m = /^(.*?)\s*<([^>]+)>$/.exec(x);
+        if (m) return m[1] || fr[m[2].toLowerCase()] || m[2].split('@')[0];
+        return fr[String(x).toLowerCase()] || String(x).split('@')[0];
+      }).filter(Boolean);
+      return names.length ? ' · 👯 ' + names.join(', ') : '';
     }
     /** פגישות מהגיליון + אירועים מהיומן שלך ששניכם בהם (בלי כפילויות) */
     function busyRowHtml(b) {
@@ -1565,8 +1649,10 @@
           var en = allDay || !ev.end || !ev.end.dateTime ? '' : String(new Date(ev.end.dateTime).toTimeString()).slice(0, 5);
           var org = String((ev.organizer && ev.organizer.email) || '').toLowerCase();
           var by = org === partner ? other(state.me) : org === me ? state.me : (x.owner === 'me' ? state.me : other(state.me));
+          var guests = (ev.attendees || []).filter(function (a) { var e = String(a.email || '').toLowerCase(); return e !== me && e !== partner && !a.resource; })
+            .map(function (a) { return { email: String(a.email || '').toLowerCase(), name: a.displayName || '' }; });
           return { id: 'cal_' + ev.id, eventId: ev.id, fromCal: true, title: ev.summary || _t('אירוע משותף'), date: d, startTime: st, endTime: en,
-            location: ev.location || '', createdBy: by };
+            location: ev.location || '', createdBy: by, guests: guests };
         });
         renderView();
       }).catch(function (e) { diag.loading = false; diag.fatal = errMsg(e); renderView(); });
@@ -1580,7 +1666,8 @@
     function renderHome() {
       var h = new Date().getHours();
       $('homeHi').textContent = h < 5 ? _t('לילה טוב 🌙') : h < 12 ? _t('בוקר טוב ☀️') : h < 17 ? _t('צהריים טובים 🌤️') : h < 21 ? _t('ערב טוב 🌇') : _t('לילה טוב 🌙');
-      $('homeHello').innerHTML = _t('היי, ') + esc(nameOf(state.me)) + ' <span class="wave">👋</span>';
+      $('homeHello').innerHTML = _t('היי, ') + esc(nameOf(state.me)) + ' ' + anim('👋', 40, 'wave');
+      $('homeWord').innerHTML = wordOfDay();
       renderAvatar();
       renderWeek();
       renderHeroCards();
@@ -2588,7 +2675,8 @@
             paidBy: debtor, splitMode: debtor === 'A' ? 'onlyB' : 'onlyA' }]).then(function () {
             closeOv('settleOverlay');
             var fullDone = Math.abs(amt - full) < 0.01;
-            toast(fullDone ? _t('החוב נסגר 🎉') : _t('נרשם. נשאר ') + money(r2(full - amt), cur));
+            if (fullDone) celebrate('🤝', _t('¡Estamos a mano! החוב נסגר'));
+            else toast(_t('נרשם. נשאר ') + money(r2(full - amt), cur));
             burst(fullDone ? ['🎉', '💸', '🥳', '✨'] : ['💸', '✨']);
             load();
           }).catch(function (e) { btn.disabled = false; $('sErr').textContent = errMsg(e, _t('לא הצלחתי')); });
@@ -2633,7 +2721,7 @@
         var same = tasksOf(t.kind);
         if (same.length > 1 && same.every(function (k) { return k.done; })) {
           burst(['🎉', '🥳', '✨', t.kind === 'shop' ? '🛒' : '💪'], x, y, 12);
-          toast(t.kind === 'shop' ? _t('הכול נקנה! 🎉') : _t('כל המשימות בוצעו! 🎉'));
+          celebrate(t.kind === 'shop' ? '🥳' : '🎉', t.kind === 'shop' ? _t('¡Golazo! הכול נקנה ⚽') : _t('¡Bárbaro! כל המשימות בוצעו'));
         } else {
           burst(t.kind === 'shop' ? ['✅', '🛒', '✨'] : ['✅', '✨', '💪'], x, y, 6);
         }
@@ -3060,6 +3148,9 @@
       $('mPlace').value = '';
       $('mNote').value = '';
       $('mErr').textContent = '';
+      state.meetGuests = {};
+      $('mFriendName').value = ''; $('mFriendEmail').value = '';
+      renderMeetFriends();
       $('mWho').textContent = email ? _t('האירוע ייכנס ליומן שלך, ו') + partner + _t(' יקבל הזמנה (') + email + ') 📨' : _t('אין עדיין אימייל של ') + partner + _t('. אפשר להוסיף ב⚙️ ← אנחנו.');
       closeOv('fabOverlay');
       openOv('meetOverlay');
@@ -3107,14 +3198,15 @@
       btn.textContent = _t('קובע…');
       var partnerEmail = state.emails[other(state.me)];
       if (!partnerEmail) { btn.disabled = false; btn.textContent = _t('קביעה'); err.textContent = _t('חסר האימייל של ') + nameOf(other(state.me)) + _t(' (⚙️ ← אנחנו)'); return; }
+      var guests = (state.settings.friends || []).filter(function (f) { return state.meetGuests && state.meetGuests[f.email]; });
       var meet = { title: $('mTitle').value.trim() || _t('פגישה שלנו'), date: date, startTime: start, endTime: end,
-        location: $('mPlace').value.trim(), note: $('mNote').value.trim(), createdBy: state.me };
+        location: $('mPlace').value.trim(), note: $('mNote').value.trim(), createdBy: state.me, guests: guests };
       var tz = localTz();
       // 1) האירוע נוצר ישר ביומן של מי שמחובר, והצד השני מקבל הזמנה  2) שורה נשמרת בגיליון
       gcal('POST', '/calendars/primary/events?sendUpdates=all', {
         summary: meet.title, location: meet.location, description: meet.note,
         start: { dateTime: date + 'T' + start + ':00', timeZone: tz }, end: { dateTime: date + 'T' + end + ':00', timeZone: tz },
-        attendees: [{ email: partnerEmail }]
+        attendees: [{ email: partnerEmail }].concat(guests.map(function (g) { return { email: g.email, displayName: g.name }; }))
       }).then(function (ev) {
         meet.eventId = ev.id || '';
         return api('apiRecordMeeting', [meet]);
@@ -3122,10 +3214,36 @@
         btn.disabled = false; btn.textContent = _t('קביעה');
         if (!res || !res.ok) throw new Error(_t('נקבע ביומן, אבל לא נשמר באפליקציה'));
         closeOv('meetOverlay');
-        toast(_t('נקבע ונשלחה הזמנה 📨'));
+        celebrate('💌', guests.length ? _t('נקבע! נשלחו הזמנות ל-') + (guests.length + 1) : _t('נקבע ונשלחה הזמנה 📨'));
         burst(['📅', '💌', '✨'], null, null, 6);
         load();
       }).catch(function (e) { btn.disabled = false; btn.textContent = _t('קביעה'); err.textContent = errMsg(e, _t('לא הצלחתי לקבוע')); });
+    }
+    /** חברים בטופס הפגישה: לחיצה מסמנת/מבטלת, ✕ מוחק מהרשימה */
+    var FRIEND_EMO = ['😎', '🥳', '🤠', '🦄', '🐻', '🌻', '🍕', '🎸', '⚽', '🧉', '🦊', '🐙'];
+    function renderMeetFriends() {
+      var fr = state.settings.friends || [];
+      $('mFriends').innerHTML = fr.length ? fr.map(function (f) {
+        var on = state.meetGuests && state.meetGuests[f.email];
+        return '<button type="button" class="chip fchip' + (on ? ' on' : '') + '" data-fr="' + esc(f.email) + '" title="' + esc(f.email) + '">' + esc((f.emoji || '🙂') + ' ' + (f.name || f.email.split('@')[0])) +
+          '<i data-frdel="' + esc(f.email) + '" aria-label="x">✕</i></button>';
+      }).join('') : '<span class="muted" style="font-size:13px">' + esc(_t('עוד אין חברים ברשימה. מוסיפים למטה, והם יישמרו לפעם הבאה')) + '</span>';
+    }
+    function saveFriends(list) {
+      state.settings.friends = list;
+      renderMeetFriends();
+      return api('apiSaveAppSettings', [{ friends: list }]).then(function (res) { if (res && res.settings) state.settings.friends = res.settings.friends || list; renderMeetFriends(); })
+        .catch(function (e) { toast(errMsg(e, _t('לא נשמר'))); });
+    }
+    function addFriend() {
+      var name = $('mFriendName').value.trim(), email = $('mFriendEmail').value.trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { toast(_t('צריך אימייל תקין')); $('mFriendEmail').focus(); return; }
+      var list = (state.settings.friends || []).filter(function (f) { return f.email !== email; });
+      list.push({ name: name || email.split('@')[0], email: email, emoji: FRIEND_EMO[list.length % FRIEND_EMO.length] });
+      state.meetGuests = state.meetGuests || {};
+      state.meetGuests[email] = true;
+      $('mFriendName').value = ''; $('mFriendEmail').value = '';
+      saveFriends(list);
     }
     function deleteMeeting(id) {
       confirmBox(_t('לבטל את הפגישה? האירוע יימחק גם מהיומן.'), [{ key: 'yes', label: _t('ביטול הפגישה') }]).then(function (k) {
@@ -3144,7 +3262,7 @@
     function agendaRowHtml(x) {
       var time = x.startTime ? '<b class="num">' + esc(x.startTime) + '</b>' + (x.endTime ? '<small class="num">' + esc(x.endTime) + '</small>' : '') : '<b>' + esc(_t('כל היום')) + '</b>';
       var mine = x.createdBy === state.me;
-      var sub = x.busy ? '' : (mine ? _t('קבעת') : _t('קבע ') + nameOf(x.createdBy)) + (x.location ? ' · ' + x.location : '');
+      var sub = x.busy ? '' : (mine ? _t('קבעת') : _t('קבע ') + nameOf(x.createdBy)) + (x.location ? ' · ' + x.location : '') + guestsLabel(x.guests);
       return '<div class="ag-row' + (x.busy ? ' busy-row' : '') + '"><div class="ag-time">' + time + '</div>' +
         '<div class="ag-card"><span class="ag-emo">' + (x.busy ? x.emoji : '📅') + '</span><div class="ag-main"><div class="ag-title">' +
         esc(x.busy ? nameOf(other(state.me)) + ' ' + _t('עסוק') : (x.title || _t('פגישה שלנו'))) + '</div>' +
@@ -3253,6 +3371,22 @@
 
     }
 
+    var ICONS = [['sunny', '☀️'], ['burgundy', '🍷'], ['mate', '🧉']];
+    function iconSection() {
+      var cur = '';
+      try { cur = localStorage.getItem('mita.icon') || 'sunny'; } catch (e) { cur = 'sunny'; }
+      return _t('<div class="flabel" style="margin-top:22px">🎨 האייקון של האפליקציה</div><div class="icons">') +
+        ICONS.map(function (ic) { return '<button type="button" class="icopt' + (cur === ic[0] ? ' on' : '') + '" data-icon="' + ic[0] + '"><img src="icon-' + ic[0] + '-180.png" alt="' + ic[1] + '"></button>'; }).join('') + '</div>' +
+        _t('<div class="hint">באייפון: אחרי שבוחרים, מוחקים את האייקון ממסך הבית ומוסיפים שוב מספארי (שיתוף ← הוספה למסך הבית). אייפון לא מחליף אייקון לבד.</div>');
+    }
+    function friendsSection() {
+      var fr = state.settings.friends || [];
+      return _t('<div class="flabel" style="margin-top:22px">👯 החברים שלנו</div>') +
+        (fr.length ? '<div class="chips">' + fr.map(function (f) { return '<span class="chip fchip">' + esc((f.emoji || '🙂') + ' ' + f.name) + ' <small class="muted" dir="ltr">' + esc(f.email) + '</small><i data-frdel="' + esc(f.email) + '">✕</i></span>'; }).join('') + '</div>'
+          : _t('<div class="hint">מוסיפים חברים מתוך טופס הפגישה, והם נשמרים כאן לשניכם</div>')) +
+        _t('<label class="toggle-row"><div><div class="tl2">🎬 אנימציות</div><div class="td">אימוג׳ים זזים ברגעים חגיגיים</div></div><span class="sw"><input type="checkbox" id="animSw"') + (store.get('noanim') === '1' ? '' : ' checked') + '><span></span></span></label>' +
+        '<div class="hint" style="font-size:11.5px">Animated emoji: Google Noto Emoji, CC BY 4.0</div>';
+    }
     function renderSettings() {
       if (!sdraft) sdraft = JSON.parse(JSON.stringify(state.settings));
       var meIsB = state.me === 'B';
@@ -3269,7 +3403,7 @@
         _t('<div class="setrow"><span class="k">המידע נשמר אצל</span><span class="v">') + esc(state.scriptOwner || state.ownerEmail || '—') + '</span></div></div>' +
         _t('<div class="hint">רק שני האימיילים כאן יכולים להיכנס לאפליקציה 🔒</div>') +
         '<div class="two">' + names.join('') + '</div>' + mails.join('') +
-        _t('<button type="button" class="btn-primary" data-sact="saveUs">שמירה</button>') + photoSection() +
+        _t('<button type="button" class="btn-primary" data-sact="saveUs">שמירה</button>') + photoSection() + iconSection() + friendsSection() +
         _t('<button type="button" class="btn-ghost" data-sact="logout">🚪 התנתקות</button>');
 
       var r = sdraft.ratioA;
@@ -3667,7 +3801,7 @@
       api('apiSavePersonal', [payload]).then(function (res) {
         btn.disabled = false;
         if (!res || !res.ok) throw new Error((res && res.error) || _t('שמירה נכשלה'));
-        closeOv('persOverlay'); toast(_t('נשמר 💰')); burst(['💰', '✨', '🪙'], null, null, 6); load();
+        closeOv('persOverlay'); celebrate('🤑', _t('נשמר 💰')); burst(['💰', '✨', '🪙'], null, null, 6); load();
       }).catch(function (e) { btn.disabled = false; $('iErr').textContent = _t('לא הצלחתי לשמור: ') + errMsg(e); });
     }
     function delPersonal(x) {
@@ -3752,6 +3886,26 @@
       if ((c = t.closest('[data-tf]'))) { state.taskFilter = c.getAttribute('data-tf'); store.set('tf', state.taskFilter); renderTasks(); return; }
       if ((c = t.closest('[data-clear]'))) { clearDone(c.getAttribute('data-clear')); return; }
       if (t.closest('[data-import]')) { importShared(); return; }
+      if ((c = t.closest('[data-frdel]'))) {
+        ev.stopPropagation();
+        var fe = c.getAttribute('data-frdel');
+        confirmBox(_t('להוריד את ') + fe + _t(' מרשימת החברים?'), [{ key: 'yes', label: _t('הורדה') }]).then(function (k) {
+          if (!k) return;
+          if (state.meetGuests) delete state.meetGuests[fe];
+          saveFriends((state.settings.friends || []).filter(function (f) { return f.email !== fe; })).then(function () { if ($('settingsOverlay').classList.contains('open')) renderSettings(); });
+        });
+        return;
+      }
+      if ((c = t.closest('[data-fr]'))) { var em = c.getAttribute('data-fr'); state.meetGuests = state.meetGuests || {}; state.meetGuests[em] = !state.meetGuests[em]; renderMeetFriends(); return; }
+      if ((c = t.closest('[data-icon]'))) {
+        var ic = c.getAttribute('data-icon');
+        try { localStorage.setItem('mita.icon', ic); } catch (e) {}
+        $('appleIcon') && ($('appleIcon').href = 'icon-' + ic + '-180.png');
+        $('favIcon') && ($('favIcon').href = 'icon-' + ic + '-192.png');
+        renderSettings(); toast(_t('נבחר 🎨'));
+        return;
+      }
+      if (t.closest('[data-word]')) { celebrate(LANG === 'es' ? '🇮🇱' : '🧉', LANG === 'es' ? _t('¡Una palabra nueva por día!') : _t('מילה חדשה בכל יום 🇦🇷')); return; }
       if (t.closest('[data-bankimp]')) { var bf = $('bankFile'); bf.value = ''; bf.click(); return; }
       if ((c = t.closest('[data-pers]'))) { openPersonal(c.getAttribute('data-pers')); return; }
       if ((c = t.closest('[data-sumscope]'))) { state.sumScope = c.getAttribute('data-sumscope'); store.set('sumscope', state.sumScope); renderSummary(); return; }
@@ -3797,6 +3951,9 @@
     $('saveBtn').onclick = saveExpense;
     $('receiptBtn').onclick = function () { $('receiptFile').click(); };
     $('receiptFile').onchange = function (ev) { pickReceipt(ev.target.files && ev.target.files[0]); };
+    $('mFriendAdd').onclick = addFriend;
+    $('mFriendEmail').onkeydown = function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); addFriend(); } };
+    document.addEventListener('change', function (ev) { if (ev.target && ev.target.id === 'animSw') { store.set('noanim', ev.target.checked ? '' : '1'); renderView(); } });
     $('bankFile').onchange = function () { importBankFile(this.files && this.files[0]); };
     $('impSheet').addEventListener('click', bankAction);
     $('impSheet').addEventListener('change', function (ev) {
